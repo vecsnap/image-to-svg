@@ -6,6 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -35,6 +36,16 @@ function listening(server) {
   });
 }
 
+/** Stop the server and wait until everything it printed is read. A request's answer can reach this test before the
+ * line the server logged just ahead of it (two channels: the socket and the pipe), and `exit` can fire with lines still
+ * in the pipe: only `close` says the pipe is drained. The publish run of 2026-12-04 read "refused: missing_headers"
+ * missing so, on a runner. */
+async function stopped(server) {
+  const closed = once(server, "close");
+  server.kill();
+  await closed;
+}
+
 test("the webhook server takes a signed event once, and refuses a forged, stale or bare one", { timeout: 60_000 }, async () => {
   const dir = mkdtempSync(join(tmpdir(), "vecsnap-example-"));
   const server = spawn(process.execPath, [runnableCopy("node/webhook-server.mjs", dir)], { env: { ...process.env, PORT: "0", VECSNAP_WEBHOOK_SECRET: SECRET } });
@@ -50,6 +61,7 @@ test("the webhook server takes a signed event once, and refuses a forged, stale 
     assert.equal(await post(port, body, await signed("evt_1", now - 3600)), 400, "an hour old");
     assert.equal(await post(port, body, {}), 400, "no signature at all");
 
+    await stopped(server);
     const out = output();
     assert.equal(out.match(/conversion\.completed: c1/g)?.length, 1, out);
     assert.match(out, /refused: bad_signature/);

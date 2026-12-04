@@ -50,7 +50,7 @@ async function runOn(example, command, args, env = {}) {
     let err = "";
     child.stdout.on("data", (chunk) => (out += chunk));
     child.stderr.on("data", (chunk) => (err += chunk));
-    const [code] = await once(child, "exit");
+    const [code] = await once(child, "close"); // `close`, not `exit`: its output read to the end (webhook-server.test.mjs)
     // Read now: the folder is removed below, before the caller looks.
     const written = Object.fromEntries(["a.svg", "b.svg", "c.svg", "d.svg"].map((name) => [name, existsSync(join(images, name)) ? readFileSync(join(images, name), "utf8") : null]));
     return { code, out, err, svg: (name) => written[name] };
