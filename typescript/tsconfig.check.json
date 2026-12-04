@@ -1,0 +1,10 @@
+{
+  "//": "The repository's typecheck: the SDK's sources AND its tests (the build, `tsconfig.json`, compiles the sources alone), so a test that uses the API's own types holds them.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": ["src", "test"]
+}

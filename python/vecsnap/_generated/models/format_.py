@@ -1,0 +1,136 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+from typing_extensions import Self
+
+from ..models.format_background_type_0 import (
+    FormatBackgroundType0,
+    check_format_background_type_0,
+)
+from ..models.format_profile import FormatProfile, check_format_profile
+
+T = TypeVar("T", bound="Format")
+
+
+@_attrs_define
+class Format:
+    """A file a completed conversion offers.
+
+    Attributes:
+        id (str): Its name in `GET …/download?format=<id>`: `web`, `design`, `web-transparent`…
+        profile (FormatProfile): Who it is for: `web` (code, small) or `design` (named layers for an editor).
+        background (FormatBackgroundType0 | None): Whether the image's ground is `kept` or `dropped`; null when none was
+            found.
+        current_color (bool): A one-ink web file painted `currentColor`, so it follows the text color around it.
+        editable_text (bool): A design file whose recognized words are editable `<text>` (id `<file>-text`). An editor
+            shows them as type only when their font is installed; the file without it keeps them as outlines.
+        bytes_ (int): The file's size in bytes.
+        default (bool): The profile's file, as the engine decided it. Exactly one per profile.
+    """
+
+    id: str
+    profile: FormatProfile
+    background: FormatBackgroundType0 | None
+    current_color: bool
+    editable_text: bool
+    bytes_: int
+    default: bool
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        id = self.id
+
+        profile: str = self.profile
+
+        background: None | str
+        if isinstance(self.background, str):
+            background = self.background
+        else:
+            background = self.background
+
+        current_color = self.current_color
+
+        editable_text = self.editable_text
+
+        bytes_ = self.bytes_
+
+        default = self.default
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "id": id,
+                "profile": profile,
+                "background": background,
+                "currentColor": current_color,
+                "editableText": editable_text,
+                "bytes": bytes_,
+                "default": default,
+            }
+        )
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        d = dict(src_dict)
+        id = d.pop("id")
+
+        profile = check_format_profile(d.pop("profile"))
+
+        def _parse_background(data: object) -> FormatBackgroundType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                background_type_0 = check_format_background_type_0(data)
+
+                return background_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(FormatBackgroundType0 | None, data)
+
+        background = _parse_background(d.pop("background"))
+
+        current_color = d.pop("currentColor")
+
+        editable_text = d.pop("editableText")
+
+        bytes_ = d.pop("bytes")
+
+        default = d.pop("default")
+
+        format_ = cls(
+            id=id,
+            profile=profile,
+            background=background,
+            current_color=current_color,
+            editable_text=editable_text,
+            bytes_=bytes_,
+            default=default,
+        )
+
+        format_.additional_properties = d
+        return format_
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

@@ -1,0 +1,51 @@
+{
+  "name": "vecsnap",
+  "version": "0.4.0",
+  "description": "Image to SVG from the command line: npx vecsnap logo.png. PNG, JPG and WebP to clean, editable SVG.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "vecsnap": "./dist/main.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@vecsnap/sdk": "^0.4.0"
+  },
+  "homepage": "https://vecsnap.com/docs/sdks/cli",
+  "keywords": [
+    "image-to-svg",
+    "png-to-svg",
+    "jpg-to-svg",
+    "svg",
+    "vectorize",
+    "vectorizer",
+    "vectorization",
+    "raster-to-vector",
+    "image-tracing",
+    "bitmap-to-vector",
+    "svg-converter",
+    "centerline",
+    "api",
+    "sdk",
+    "vecsnap",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vecsnap/image-to-svg.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/vecsnap/image-to-svg/issues"
+  }
+}

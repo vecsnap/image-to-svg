@@ -1,0 +1,26 @@
+name: A bug in an SDK or the command
+description: Something the Node.js SDK, the Python SDK or the vecsnap command did wrong.
+labels: [bug]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Which package
+      options: ["@vecsnap/sdk (Node.js)", "vecsnap (Python)", "vecsnap (command line)"]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Its version
+      placeholder: "0.4.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you ran, and what it answered
+      description: The code or command, the error's code and request id if there was one. Never your key.
+      render: text
+    validations:
+      required: true

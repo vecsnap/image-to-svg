@@ -1,0 +1,17 @@
+{
+  "//": "The repository's typecheck: `@vecsnap/sdk` as the SDK's SOURCE beside it (the published build resolves the installed package, `tsconfig.json`).",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "..",
+    "paths": {
+      "@vecsnap/sdk": [
+        "../typescript/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "test"
+  ]
+}

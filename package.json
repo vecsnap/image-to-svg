@@ -1,0 +1,21 @@
+{
+  "name": "vecsnap-clients",
+  "private": true,
+  "description": "The tools that build and test VecSnap's SDKs and CLI, pinned once for every package here.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "npm run test:sdk && npm run test:cli && npm run test:python && npm run test:examples",
+    "test:sdk": "cd typescript && node --test test/*.test.ts && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.check.json",
+    "test:cli": "cd cli && node --test test/*.test.ts && tsc -p tsconfig.check.json",
+    "test:python": "cd python && uv run --no-project --with httpx --with attrs --with python-dateutil --with pytest python -m pytest -q tests",
+    "test:examples": "node --test examples/test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  }
+}

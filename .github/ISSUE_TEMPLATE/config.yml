@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Your account, a payment or a key
+    url: https://vecsnap.com/faq
+    about: Email support@vecsnap.com. Never post a key in an issue.
+  - name: The API docs
+    url: https://vecsnap.com/docs/api-overview
+    about: Every operation, error and limit.
