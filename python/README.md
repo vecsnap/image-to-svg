@@ -17,6 +17,14 @@ A conversion that outlasts one call is waited for. Every refusal is a `VecSnapEr
 `vecsnap._generated` is generated from the API's document — every operation a key may call — and never edited by hand.
 Docs: https://vecsnap.com/docs/sdks/python
 
+## Changes in 0.5.0
+
+- A PDF's page: creating a conversion takes `page` (counted from 1, default 1; a later page is a new image with its own
+  unlock), and a conversion says the `page` it drew (`None` for an upload that is no PDF). `vecsnap._generated.api.uploads.list_upload_pages` says how
+  many pages an uploaded PDF has, with a small picture of each in a window of up to 12. New refusals: `invalid_page`,
+  `pages_unavailable`.
+- The project names its source, `github.com/vecsnap/image-to-svg`, and where to file issues.
+
 ## Changes in 0.4.0
 
 - A revision's edits may crop the drawing: `{"op": "crop", "box": [x0, y0, x1, y1]}`, the canvas made that box. Such

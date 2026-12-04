@@ -23,6 +23,14 @@ const event = await verifyWebhook(rawBody, request.headers, process.env.VECSNAP_
 Every other operation a key may call: `vecsnap.api.<operationId>(…)` — generated from the API's document.
 Docs: https://vecsnap.com/docs/sdks/node
 
+## Changes in 0.5.0
+
+- A PDF's page: `createConversion` takes `page` (counted from 1, default 1; a later page is a new image with its own
+  unlock), and a conversion says the `page` it drew (null for an upload that is no PDF). `api.listUploadPages` says how
+  many pages an uploaded PDF has, with a small picture of each in a window of up to 12. New refusals: `invalid_page`,
+  `pages_unavailable`.
+- The package names its source: `github.com/vecsnap/image-to-svg`, where its issues are filed too.
+
 ## Changes in 0.4.0
 
 - A revision's edits may crop the drawing: `{ op: "crop", box: [x0, y0, x1, y1] }`, the canvas made that box. Such an

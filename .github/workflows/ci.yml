@@ -1,11 +1,13 @@
 # The SDKs' own tests on every push and pull request: the Node.js SDK and the command (with their typecheck), the Python
-# package, and the examples that need no API. The same `npm test` VecSnap runs before each release.
+# package, and the examples that need no API. The same `npm test` VecSnap runs before each release, and the first job of
+# every publication (`publish.yml` calls this file).
 name: ci
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read

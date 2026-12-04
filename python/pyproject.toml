@@ -1,6 +1,6 @@
 [project]
 name = "vecsnap"
-version = "0.4.0"
+version = "0.5.0"
 description = "Image to SVG from Python: PNG, JPG and WebP to clean, editable SVG in one call."
 readme = "README.md"
 license = "MIT"
