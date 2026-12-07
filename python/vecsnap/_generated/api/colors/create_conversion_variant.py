@@ -127,19 +127,19 @@ def sync_detailed(
 
      A REVISION of the result. `colors` maps the file's own colors to new ones, every use of each (fills,
     strokes, gradient stops, the ground); two to one value merge them. Keys are the result's paints and
-    its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, merge,
-    subtract, intersect, exclude, offset, outline, fillet, crop) change its shapes, applied in order
-    before the colors: hide, duplicate, place, simplify, round, point, corner, add_point, delete_point,
-    fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align,
-    weight, crop. Each addresses a shape by its index in the table with the background kept; the
-    background can only be hidden, and is no edit's other shape (into, by, with). A crop names no shape:
-    `{op: "crop", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the file's units as
-    drawn so far, and makes the canvas the box. It is stored canonical, and the same one saved again is
-    the same variant, used now. Free; its files download under the image's unlock
+    its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, fillet,
+    merge, subtract, intersect, exclude, offset, outline, crop, silhouette) change its shapes, applied
+    in order before the colors: hide, duplicate, place, simplify, round, point, corner, add_point,
+    delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline,
+    stretch, align, weight, crop, silhouette. Each addresses a shape by its index in the table with the
+    background kept; the background can only be hidden, and is no edit's other shape (into, by, with). A
+    crop names no shape: `{op: "crop", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the
+    file's units as drawn so far, and makes the canvas the box. It is stored canonical, and the same one
+    saved again is the same variant, used now. Free; its files download under the image's unlock
     (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round,
     point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset,
-    outline, weight, crop), is added once the image is unlocked (402 `unlock_required` before, nothing
-    saved); one a saved revision of the result already holds is kept.
+    outline, weight, crop, silhouette), is added once the image is unlocked (402 `unlock_required`
+    before, nothing saved); one a saved revision of the result already holds is kept.
 
     Args:
         id (UUID):
@@ -175,19 +175,19 @@ def sync(
 
      A REVISION of the result. `colors` maps the file's own colors to new ones, every use of each (fills,
     strokes, gradient stops, the ground); two to one value merge them. Keys are the result's paints and
-    its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, merge,
-    subtract, intersect, exclude, offset, outline, fillet, crop) change its shapes, applied in order
-    before the colors: hide, duplicate, place, simplify, round, point, corner, add_point, delete_point,
-    fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align,
-    weight, crop. Each addresses a shape by its index in the table with the background kept; the
-    background can only be hidden, and is no edit's other shape (into, by, with). A crop names no shape:
-    `{op: "crop", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the file's units as
-    drawn so far, and makes the canvas the box. It is stored canonical, and the same one saved again is
-    the same variant, used now. Free; its files download under the image's unlock
+    its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, fillet,
+    merge, subtract, intersect, exclude, offset, outline, crop, silhouette) change its shapes, applied
+    in order before the colors: hide, duplicate, place, simplify, round, point, corner, add_point,
+    delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline,
+    stretch, align, weight, crop, silhouette. Each addresses a shape by its index in the table with the
+    background kept; the background can only be hidden, and is no edit's other shape (into, by, with). A
+    crop names no shape: `{op: "crop", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the
+    file's units as drawn so far, and makes the canvas the box. It is stored canonical, and the same one
+    saved again is the same variant, used now. Free; its files download under the image's unlock
     (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round,
     point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset,
-    outline, weight, crop), is added once the image is unlocked (402 `unlock_required` before, nothing
-    saved); one a saved revision of the result already holds is kept.
+    outline, weight, crop, silhouette), is added once the image is unlocked (402 `unlock_required`
+    before, nothing saved); one a saved revision of the result already holds is kept.
 
     Args:
         id (UUID):
@@ -218,19 +218,19 @@ async def asyncio_detailed(
 
      A REVISION of the result. `colors` maps the file's own colors to new ones, every use of each (fills,
     strokes, gradient stops, the ground); two to one value merge them. Keys are the result's paints and
-    its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, merge,
-    subtract, intersect, exclude, offset, outline, fillet, crop) change its shapes, applied in order
-    before the colors: hide, duplicate, place, simplify, round, point, corner, add_point, delete_point,
-    fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align,
-    weight, crop. Each addresses a shape by its index in the table with the background kept; the
-    background can only be hidden, and is no edit's other shape (into, by, with). A crop names no shape:
-    `{op: "crop", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the file's units as
-    drawn so far, and makes the canvas the box. It is stored canonical, and the same one saved again is
-    the same variant, used now. Free; its files download under the image's unlock
+    its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, fillet,
+    merge, subtract, intersect, exclude, offset, outline, crop, silhouette) change its shapes, applied
+    in order before the colors: hide, duplicate, place, simplify, round, point, corner, add_point,
+    delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline,
+    stretch, align, weight, crop, silhouette. Each addresses a shape by its index in the table with the
+    background kept; the background can only be hidden, and is no edit's other shape (into, by, with). A
+    crop names no shape: `{op: "crop", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the
+    file's units as drawn so far, and makes the canvas the box. It is stored canonical, and the same one
+    saved again is the same variant, used now. Free; its files download under the image's unlock
     (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round,
     point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset,
-    outline, weight, crop), is added once the image is unlocked (402 `unlock_required` before, nothing
-    saved); one a saved revision of the result already holds is kept.
+    outline, weight, crop, silhouette), is added once the image is unlocked (402 `unlock_required`
+    before, nothing saved); one a saved revision of the result already holds is kept.
 
     Args:
         id (UUID):
@@ -264,19 +264,19 @@ async def asyncio(
 
      A REVISION of the result. `colors` maps the file's own colors to new ones, every use of each (fills,
     strokes, gradient stops, the ground); two to one value merge them. Keys are the result's paints and
-    its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, merge,
-    subtract, intersect, exclude, offset, outline, fillet, crop) change its shapes, applied in order
-    before the colors: hide, duplicate, place, simplify, round, point, corner, add_point, delete_point,
-    fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align,
-    weight, crop. Each addresses a shape by its index in the table with the background kept; the
-    background can only be hidden, and is no edit's other shape (into, by, with). A crop names no shape:
-    `{op: "crop", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the file's units as
-    drawn so far, and makes the canvas the box. It is stored canonical, and the same one saved again is
-    the same variant, used now. Free; its files download under the image's unlock
+    its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, fillet,
+    merge, subtract, intersect, exclude, offset, outline, crop, silhouette) change its shapes, applied
+    in order before the colors: hide, duplicate, place, simplify, round, point, corner, add_point,
+    delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline,
+    stretch, align, weight, crop, silhouette. Each addresses a shape by its index in the table with the
+    background kept; the background can only be hidden, and is no edit's other shape (into, by, with). A
+    crop names no shape: `{op: "crop", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the
+    file's units as drawn so far, and makes the canvas the box. It is stored canonical, and the same one
+    saved again is the same variant, used now. Free; its files download under the image's unlock
     (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round,
     point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset,
-    outline, weight, crop), is added once the image is unlocked (402 `unlock_required` before, nothing
-    saved); one a saved revision of the result already holds is kept.
+    outline, weight, crop, silhouette), is added once the image is unlocked (402 `unlock_required`
+    before, nothing saved); one a saved revision of the result already holds is kept.
 
     Args:
         id (UUID):

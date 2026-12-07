@@ -1,11 +1,23 @@
 from typing import Literal
 
 DownloadConversionAs = Literal[
-    "3mf", "cut", "dxf", "eps", "layers", "pdf", "plot", "plot-dxf", "png", "stl", "svg"
+    "3mf",
+    "ai",
+    "cut",
+    "dxf",
+    "eps",
+    "layers",
+    "pdf",
+    "plot",
+    "plot-dxf",
+    "png",
+    "stl",
+    "svg",
 ]
 
 DOWNLOAD_CONVERSION_AS_VALUES: set[DownloadConversionAs] = {
     "3mf",
+    "ai",
     "cut",
     "dxf",
     "eps",

@@ -140,7 +140,7 @@ def sync_detailed(
     /conversions/{id}/variants); saving the same edits later draws from the same picture. Counted on its
     own budget, apart from what saving needs. An edit only the engine draws (simplify, round, point,
     corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline,
-    weight, crop) is tried once the image is unlocked (402 `unlock_required` before).
+    weight, crop, silhouette) is tried once the image is unlocked (402 `unlock_required` before).
 
     Args:
         id (UUID):
@@ -186,7 +186,7 @@ def sync(
     /conversions/{id}/variants); saving the same edits later draws from the same picture. Counted on its
     own budget, apart from what saving needs. An edit only the engine draws (simplify, round, point,
     corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline,
-    weight, crop) is tried once the image is unlocked (402 `unlock_required` before).
+    weight, crop, silhouette) is tried once the image is unlocked (402 `unlock_required` before).
 
     Args:
         id (UUID):
@@ -227,7 +227,7 @@ async def asyncio_detailed(
     /conversions/{id}/variants); saving the same edits later draws from the same picture. Counted on its
     own budget, apart from what saving needs. An edit only the engine draws (simplify, round, point,
     corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline,
-    weight, crop) is tried once the image is unlocked (402 `unlock_required` before).
+    weight, crop, silhouette) is tried once the image is unlocked (402 `unlock_required` before).
 
     Args:
         id (UUID):
@@ -271,7 +271,7 @@ async def asyncio(
     /conversions/{id}/variants); saving the same edits later draws from the same picture. Counted on its
     own budget, apart from what saving needs. An edit only the engine draws (simplify, round, point,
     corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline,
-    weight, crop) is tried once the image is unlocked (402 `unlock_required` before).
+    weight, crop, silhouette) is tried once the image is unlocked (402 `unlock_required` before).
 
     Args:
         id (UUID):

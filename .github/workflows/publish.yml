@@ -2,13 +2,18 @@
 # logic (its header the rules): each package built, packed, installed from what was packed and run there; a version its
 # registry already serves is skipped; nothing is published before VecSnap's live API serves every operation it calls.
 #
-# By hand (Run workflow), from `main` only. The tests run first (`ci.yml`, the same as every push). TRUSTED PUBLISHING:
-# each publishing job holds GitHub's identity token and NO secret; npm and PyPI each trust THIS file, in its own
-# environment (`npm`, `pypi`: `main` alone, a maintainer's approval before the job starts). npm STAGES a new version,
-# live only once a maintainer approves it on npmjs.com; PyPI is live on the run.
+# On every push to `main` (each export of a release) and by hand (Run workflow), from `main` only. First the PLAN
+# (`release.mjs owed`): a registry that already serves every version of ours gets no job, so a push with no new version
+# asks nobody anything, and is checked to serve THESE files at that version (a change without a new version fails the
+# plan, by name). Then the tests (`ci.yml`), then each owed registry. TRUSTED PUBLISHING: each publishing job holds
+# GitHub's identity token and NO secret; npm and PyPI each trust THIS file, in its own environment (`npm`, `pypi`: `main`
+# alone, a maintainer's approval before the job starts — the ONE click of a release). Both are live on the run: npm
+# publishes the SDK, then the CLI that depends on it.
 name: publish
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -19,13 +24,36 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  plan:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      npm: ${{ steps.owed.outputs.npm }}
+      pypi: ${{ steps.owed.outputs.pypi }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: 0.11.32
+      - run: npm ci --no-audit --no-fund
+      - id: owed
+        run: node release.mjs owed
+
+  test:
+    needs: plan
+    if: needs.plan.outputs.npm == 'true' || needs.plan.outputs.pypi == 'true'
     uses: ./.github/workflows/ci.yml
 
   npm:
-    needs: test
-    if: needs.test.result == 'success'
+    needs: [plan, test]
+    if: needs.test.result == 'success' && needs.plan.outputs.npm == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: npm
@@ -46,8 +74,8 @@ jobs:
         run: node release.mjs publish npm
 
   pypi:
-    needs: test
-    if: needs.test.result == 'success'
+    needs: [plan, test]
+    if: needs.test.result == 'success' && needs.plan.outputs.pypi == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: pypi

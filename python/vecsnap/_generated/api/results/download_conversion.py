@@ -215,12 +215,14 @@ def sync_detailed(
     drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths,
     components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a
     maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a
-    DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), a 3D print
-    raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several
-    filaments), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a
-    DXF in `units`): a single-line version's lines, any other drawing's outlines. A DXF (its pieces or
-    its lines) and a 3D print take a `width`: the drawing made that wide, its height following its shape
-    (as drawn when left out). Each is made from the stored result on first ask, after the unlock check.
+    DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an
+    Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
+    and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
+    color, for a printer with several filaments), or its LINES: each edge drawn once, in a machine's
+    order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other
+    drawing's outlines. A DXF (its pieces or its lines) and a 3D print take a `width`: the drawing made
+    that wide, its height following its shape (as drawn when left out). Each is made from the stored
+    result on first ask, after the unlock check.
 
     Args:
         id (UUID):
@@ -297,12 +299,14 @@ def sync(
     drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths,
     components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a
     maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a
-    DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), a 3D print
-    raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several
-    filaments), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a
-    DXF in `units`): a single-line version's lines, any other drawing's outlines. A DXF (its pieces or
-    its lines) and a 3D print take a `width`: the drawing made that wide, its height following its shape
-    (as drawn when left out). Each is made from the stored result on first ask, after the unlock check.
+    DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an
+    Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
+    and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
+    color, for a printer with several filaments), or its LINES: each edge drawn once, in a machine's
+    order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other
+    drawing's outlines. A DXF (its pieces or its lines) and a 3D print take a `width`: the drawing made
+    that wide, its height following its shape (as drawn when left out). Each is made from the stored
+    result on first ask, after the unlock check.
 
     Args:
         id (UUID):
@@ -374,12 +378,14 @@ async def asyncio_detailed(
     drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths,
     components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a
     maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a
-    DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), a 3D print
-    raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several
-    filaments), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a
-    DXF in `units`): a single-line version's lines, any other drawing's outlines. A DXF (its pieces or
-    its lines) and a 3D print take a `width`: the drawing made that wide, its height following its shape
-    (as drawn when left out). Each is made from the stored result on first ask, after the unlock check.
+    DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an
+    Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
+    and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
+    color, for a printer with several filaments), or its LINES: each edge drawn once, in a machine's
+    order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other
+    drawing's outlines. A DXF (its pieces or its lines) and a 3D print take a `width`: the drawing made
+    that wide, its height following its shape (as drawn when left out). Each is made from the stored
+    result on first ask, after the unlock check.
 
     Args:
         id (UUID):
@@ -454,12 +460,14 @@ async def asyncio(
     drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths,
     components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a
     maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a
-    DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), a 3D print
-    raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several
-    filaments), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a
-    DXF in `units`): a single-line version's lines, any other drawing's outlines. A DXF (its pieces or
-    its lines) and a 3D print take a `width`: the drawing made that wide, its height following its shape
-    (as drawn when left out). Each is made from the stored result on first ask, after the unlock check.
+    DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an
+    Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
+    and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
+    color, for a printer with several filaments), or its LINES: each edge drawn once, in a machine's
+    order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other
+    drawing's outlines. A DXF (its pieces or its lines) and a 3D print take a `width`: the drawing made
+    that wide, its height following its shape (as drawn when left out). Each is made from the stored
+    result on first ask, after the unlock check.
 
     Args:
         id (UUID):

@@ -18,7 +18,7 @@ class ListConversionVariantsResponse200DataItemEditsItem:
     Attributes:
         op (str): The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point,
             delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch,
-            align, weight, crop. More may come: read an op you do not know as an edit you do not show.
+            align, weight, crop, silhouette. More may come: read an op you do not know as an edit you do not show.
         shape (int | Unset): The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or
             `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole
             drawing (today crop), which carries `box` instead.

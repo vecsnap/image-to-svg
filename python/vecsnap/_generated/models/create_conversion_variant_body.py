@@ -23,7 +23,7 @@ class CreateConversionVariantBody:
     Attributes:
         colors (CreateConversionVariantBodyColors | Unset): `{"#old": "#new"}`, each `#rrggbb`.
         edits (Any | Unset): Shape edits, in order: a list of at most 1000 `{op, shape, …}` (a crop: `{op, box}`), at
-            most 25 of them slow (simplify, merge, subtract, intersect, exclude, offset, outline, fillet, crop).
+            most 25 of them slow (simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette).
     """
 
     colors: CreateConversionVariantBodyColors | Unset = UNSET

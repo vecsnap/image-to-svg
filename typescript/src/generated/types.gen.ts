@@ -2202,7 +2202,7 @@ export type DownloadConversionData = {
          * A format's id from `result.formats`; the web default when left out.
          */
         format?: string;
-        as?: 'svg' | 'pdf' | 'png' | 'cut' | 'dxf' | 'eps' | 'plot' | 'plot-dxf' | 'layers' | 'stl' | '3mf';
+        as?: 'svg' | 'pdf' | 'png' | 'cut' | 'dxf' | 'eps' | 'ai' | 'plot' | 'plot-dxf' | 'layers' | 'stl' | '3mf';
         /**
          * With `as=png` only: the picture's long side in px (2048 when left out).
          */
@@ -4905,7 +4905,7 @@ export type ListConversionVariantsResponses = {
              */
             edits: Array<{
                 /**
-                 * The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop. More may come: read an op you do not know as an edit you do not show.
+                 * The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. More may come: read an op you do not know as an edit you do not show.
                  */
                 op: string;
                 /**
@@ -4953,7 +4953,7 @@ export type CreateConversionVariantData = {
             [key: string]: string;
         };
         /**
-         * Shape edits, in order: a list of at most 1000 `{op, shape, …}` (a crop: `{op, box}`), at most 25 of them slow (simplify, merge, subtract, intersect, exclude, offset, outline, fillet, crop).
+         * Shape edits, in order: a list of at most 1000 `{op, shape, …}` (a crop: `{op, box}`), at most 25 of them slow (simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette).
          */
         edits?: unknown;
     };
@@ -5091,7 +5091,7 @@ export type CreateConversionVariantResponses = {
          */
         edits: Array<{
             /**
-             * The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop. More may come: read an op you do not know as an edit you do not show.
+             * The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. More may come: read an op you do not know as an edit you do not show.
              */
             op: string;
             /**

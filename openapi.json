@@ -5707,7 +5707,7 @@
           "Results"
         ],
         "summary": "Download a file of the result",
-        "description": "A short-lived URL for one of the result's files: `format` names one of `result.formats` by id (absent, the web default). Served from the storage domain as an attachment, never inline from this origin: SVG is an active document format. Allowed once the conversion's IMAGE is unlocked, on every plan; then every format and re-download is free. A locked image answers 402 `unlock_required` (this GET never spends). `as` takes the format as a print-ready PDF (`pdf`, a design file's of outlines, never its `editableText` twin) or a picture (`png`, a web file's with a preview, `size` px on its long side). Any design file, its `editableText` twin included, takes `layers`: its LAYER TREE, the drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths, components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several filaments), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A DXF (its pieces or its lines) and a 3D print take a `width`: the drawing made that wide, its height following its shape (as drawn when left out). Each is made from the stored result on first ask, after the unlock check.",
+        "description": "A short-lived URL for one of the result's files: `format` names one of `result.formats` by id (absent, the web default). Served from the storage domain as an attachment, never inline from this origin: SVG is an active document format. Allowed once the conversion's IMAGE is unlocked, on every plan; then every format and re-download is free. A locked image answers 402 `unlock_required` (this GET never spends). `as` takes the format as a print-ready PDF (`pdf`, a design file's of outlines, never its `editableText` twin) or a picture (`png`, a web file's with a preview, `size` px on its long side). Any design file, its `editableText` twin included, takes `layers`: its LAYER TREE, the drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths, components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several filaments), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A DXF (its pieces or its lines) and a 3D print take a `width`: the drawing made that wide, its height following its shape (as drawn when left out). Each is made from the stored result on first ask, after the unlock check.",
         "x-plane": "data",
         "x-pass": true,
         "parameters": [
@@ -5744,6 +5744,7 @@
                 "cut",
                 "dxf",
                 "eps",
+                "ai",
                 "plot",
                 "plot-dxf",
                 "layers",
@@ -11657,7 +11658,7 @@
           "Results"
         ],
         "summary": "Try edits",
-        "description": "Every tier, like the preview: a short-lived URL to the web file's preview with EDITS after a revision's own (or the result's), NEVER saved: what a press would draw before it is pressed. `edits` is a JSON list of 1 to 8 edits, in a revision's numbering and vocabulary (POST /conversions/{id}/variants); saving the same edits later draws from the same picture. Counted on its own budget, apart from what saving needs. An edit only the engine draws (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop) is tried once the image is unlocked (402 `unlock_required` before).",
+        "description": "Every tier, like the preview: a short-lived URL to the web file's preview with EDITS after a revision's own (or the result's), NEVER saved: what a press would draw before it is pressed. `edits` is a JSON list of 1 to 8 edits, in a revision's numbering and vocabulary (POST /conversions/{id}/variants); saving the same edits later draws from the same picture. Counted on its own budget, apart from what saving needs. An edit only the engine draws (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop, silhouette) is tried once the image is unlocked (402 `unlock_required` before).",
         "x-plane": "data",
         "x-guest-allowed": true,
         "parameters": [
@@ -13034,7 +13035,7 @@
                               "properties": {
                                 "op": {
                                   "type": "string",
-                                  "description": "The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop. More may come: read an op you do not know as an edit you do not show."
+                                  "description": "The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. More may come: read an op you do not know as an edit you do not show."
                                 },
                                 "shape": {
                                   "description": "The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole drawing (today crop), which carries `box` instead.",
@@ -13398,7 +13399,7 @@
           "Colors"
         ],
         "summary": "Change a result: recolor it, edit its shapes",
-        "description": "A REVISION of the result. `colors` maps the file's own colors to new ones, every use of each (fills, strokes, gradient stops, the ground); two to one value merge them. Keys are the result's paints and its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, merge, subtract, intersect, exclude, offset, outline, fillet, crop) change its shapes, applied in order before the colors: hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop. Each addresses a shape by its index in the table with the background kept; the background can only be hidden, and is no edit's other shape (into, by, with). A crop names no shape: `{op: \"crop\", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the file's units as drawn so far, and makes the canvas the box. It is stored canonical, and the same one saved again is the same variant, used now. Free; its files download under the image's unlock (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop), is added once the image is unlocked (402 `unlock_required` before, nothing saved); one a saved revision of the result already holds is kept.",
+        "description": "A REVISION of the result. `colors` maps the file's own colors to new ones, every use of each (fills, strokes, gradient stops, the ground); two to one value merge them. Keys are the result's paints and its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette) change its shapes, applied in order before the colors: hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. Each addresses a shape by its index in the table with the background kept; the background can only be hidden, and is no edit's other shape (into, by, with). A crop names no shape: `{op: \"crop\", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the file's units as drawn so far, and makes the canvas the box. It is stored canonical, and the same one saved again is the same variant, used now. Free; its files download under the image's unlock (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop, silhouette), is added once the image is unlocked (402 `unlock_required` before, nothing saved); one a saved revision of the result already holds is kept.",
         "x-plane": "data",
         "x-guest-allowed": true,
         "parameters": [
@@ -13432,7 +13433,7 @@
                     }
                   },
                   "edits": {
-                    "description": "Shape edits, in order: a list of at most 1000 `{op, shape, …}` (a crop: `{op, box}`), at most 25 of them slow (simplify, merge, subtract, intersect, exclude, offset, outline, fillet, crop)."
+                    "description": "Shape edits, in order: a list of at most 1000 `{op, shape, …}` (a crop: `{op, box}`), at most 25 of them slow (simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette)."
                   }
                 },
                 "additionalProperties": false,
@@ -13462,7 +13463,7 @@
                         "properties": {
                           "op": {
                             "type": "string",
-                            "description": "The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop. More may come: read an op you do not know as an edit you do not show."
+                            "description": "The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. More may come: read an op you do not know as an edit you do not show."
                           },
                           "shape": {
                             "description": "The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole drawing (today crop), which carries `box` instead.",
