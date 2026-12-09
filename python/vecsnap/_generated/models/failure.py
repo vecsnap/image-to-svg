@@ -21,8 +21,8 @@ class Failure:
     Attributes:
         code (str): Why it ended, an OPEN set (today image_unreadable, crop_outside_image, image_too_large,
             out_of_memory, timed_out, engine_updating, input_missing, storage_error, engine_error, svg_not_cleanable,
-            svg_links_outside, pdf_not_readable, pdf_not_cleanable, not_started, no_result, account_deleted): show `message`
-            for a code you do not know.
+            svg_links_outside, pdf_not_readable, pdf_not_cleanable, ai_without_pdf_copy, not_started, no_result,
+            account_deleted): show `message` for a code you do not know.
         message (str): One plain sentence, which says the credit came back when one was held.
         reference (str): What to quote to support.
         reasons (FailureReasonsType0 | None): What the file holds that its tool refused, each with how often (a Clean's

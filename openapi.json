@@ -845,7 +845,7 @@
         "properties": {
           "code": {
             "type": "string",
-            "description": "Why it ended, an OPEN set (today image_unreadable, crop_outside_image, image_too_large, out_of_memory, timed_out, engine_updating, input_missing, storage_error, engine_error, svg_not_cleanable, svg_links_outside, pdf_not_readable, pdf_not_cleanable, not_started, no_result, account_deleted): show `message` for a code you do not know."
+            "description": "Why it ended, an OPEN set (today image_unreadable, crop_outside_image, image_too_large, out_of_memory, timed_out, engine_updating, input_missing, storage_error, engine_error, svg_not_cleanable, svg_links_outside, pdf_not_readable, pdf_not_cleanable, ai_without_pdf_copy, not_started, no_result, account_deleted): show `message` for a code you do not know."
           },
           "message": {
             "type": "string",
@@ -3027,7 +3027,7 @@
             }
           },
           "422": {
-            "description": "- `email_refused`: We do not open accounts for that email domain. Use another address.\n- `pdf_not_readable`: This PDF cannot be read: nothing in it can be drawn. Save the PDF again (without a password), then upload that file.",
+            "description": "- `email_refused`: We do not open accounts for that email domain. Use another address.\n- `pdf_not_readable`: This PDF cannot be read: nothing in it can be drawn. Save the PDF again (without a password), then upload that file.\n- `ai_without_pdf_copy`: This .ai was saved without its PDF copy, so only Illustrator can open its drawing. In Illustrator, save it again with Create PDF Compatible File ticked (or as a PDF or an SVG), then upload that file.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3044,7 +3044,8 @@
                             "code": {
                               "enum": [
                                 "email_refused",
-                                "pdf_not_readable"
+                                "pdf_not_readable",
+                                "ai_without_pdf_copy"
                               ]
                             }
                           }
@@ -11658,7 +11659,7 @@
           "Results"
         ],
         "summary": "Try edits",
-        "description": "Every tier, like the preview: a short-lived URL to the web file's preview with EDITS after a revision's own (or the result's), NEVER saved: what a press would draw before it is pressed. `edits` is a JSON list of 1 to 8 edits, in a revision's numbering and vocabulary (POST /conversions/{id}/variants); saving the same edits later draws from the same picture. Counted on its own budget, apart from what saving needs. An edit only the engine draws (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop, silhouette) is tried once the image is unlocked (402 `unlock_required` before).",
+        "description": "Every tier, like the preview: a short-lived URL to the web file's preview with EDITS after a revision's own (or the result's), NEVER saved: what a press would draw before it is pressed. `edits` is a JSON list of 1 to 8 edits, in a revision's numbering and vocabulary (POST /conversions/{id}/variants); saving the same edits later draws from the same picture. Counted on its own budget, apart from what saving needs. An edit only the engine draws (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop) is tried once the image is unlocked (402 `unlock_required` before).",
         "x-plane": "data",
         "x-guest-allowed": true,
         "parameters": [
@@ -13399,7 +13400,7 @@
           "Colors"
         ],
         "summary": "Change a result: recolor it, edit its shapes",
-        "description": "A REVISION of the result. `colors` maps the file's own colors to new ones, every use of each (fills, strokes, gradient stops, the ground); two to one value merge them. Keys are the result's paints and its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette) change its shapes, applied in order before the colors: hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. Each addresses a shape by its index in the table with the background kept; the background can only be hidden, and is no edit's other shape (into, by, with). A crop names no shape: `{op: \"crop\", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the file's units as drawn so far, and makes the canvas the box. It is stored canonical, and the same one saved again is the same variant, used now. Free; its files download under the image's unlock (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop, silhouette), is added once the image is unlocked (402 `unlock_required` before, nothing saved); one a saved revision of the result already holds is kept.",
+        "description": "A REVISION of the result. `colors` maps the file's own colors to new ones, every use of each (fills, strokes, gradient stops, the ground); two to one value merge them. Keys are the result's paints and its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette) change its shapes, applied in order before the colors: hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. Each addresses a shape by its index in the table with the background kept; the background can only be hidden, and is no edit's other shape (into, by, with). A crop names no shape: `{op: \"crop\", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the file's units as drawn so far, and makes the canvas the box. It is stored canonical, and the same one saved again is the same variant, used now. Free; its files download under the image's unlock (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop), is added once the image is unlocked (402 `unlock_required` before, nothing saved); one a saved revision of the result already holds is kept.",
         "x-plane": "data",
         "x-guest-allowed": true,
         "parameters": [

@@ -356,7 +356,7 @@ export type Error = {
  */
 export type Failure = {
     /**
-     * Why it ended, an OPEN set (today image_unreadable, crop_outside_image, image_too_large, out_of_memory, timed_out, engine_updating, input_missing, storage_error, engine_error, svg_not_cleanable, svg_links_outside, pdf_not_readable, pdf_not_cleanable, not_started, no_result, account_deleted): show `message` for a code you do not know.
+     * Why it ended, an OPEN set (today image_unreadable, crop_outside_image, image_too_large, out_of_memory, timed_out, engine_updating, input_missing, storage_error, engine_error, svg_not_cleanable, svg_links_outside, pdf_not_readable, pdf_not_cleanable, ai_without_pdf_copy, not_started, no_result, account_deleted): show `message` for a code you do not know.
      */
     code: string;
     /**
@@ -1210,10 +1210,11 @@ export type ListUploadPagesErrors = {
     /**
      * - `email_refused`: We do not open accounts for that email domain. Use another address.
      * - `pdf_not_readable`: This PDF cannot be read: nothing in it can be drawn. Save the PDF again (without a password), then upload that file.
+     * - `ai_without_pdf_copy`: This .ai was saved without its PDF copy, so only Illustrator can open its drawing. In Illustrator, save it again with Create PDF Compatible File ticked (or as a PDF or an SVG), then upload that file.
      */
     422: Error & {
         error?: {
-            code?: 'email_refused' | 'pdf_not_readable';
+            code?: 'email_refused' | 'pdf_not_readable' | 'ai_without_pdf_copy';
         };
     };
     /**

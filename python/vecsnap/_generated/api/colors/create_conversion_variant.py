@@ -138,8 +138,8 @@ def sync_detailed(
     saved again is the same variant, used now. Free; its files download under the image's unlock
     (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round,
     point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset,
-    outline, weight, crop, silhouette), is added once the image is unlocked (402 `unlock_required`
-    before, nothing saved); one a saved revision of the result already holds is kept.
+    outline, weight, crop), is added once the image is unlocked (402 `unlock_required` before, nothing
+    saved); one a saved revision of the result already holds is kept.
 
     Args:
         id (UUID):
@@ -186,8 +186,8 @@ def sync(
     saved again is the same variant, used now. Free; its files download under the image's unlock
     (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round,
     point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset,
-    outline, weight, crop, silhouette), is added once the image is unlocked (402 `unlock_required`
-    before, nothing saved); one a saved revision of the result already holds is kept.
+    outline, weight, crop), is added once the image is unlocked (402 `unlock_required` before, nothing
+    saved); one a saved revision of the result already holds is kept.
 
     Args:
         id (UUID):
@@ -229,8 +229,8 @@ async def asyncio_detailed(
     saved again is the same variant, used now. Free; its files download under the image's unlock
     (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round,
     point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset,
-    outline, weight, crop, silhouette), is added once the image is unlocked (402 `unlock_required`
-    before, nothing saved); one a saved revision of the result already holds is kept.
+    outline, weight, crop), is added once the image is unlocked (402 `unlock_required` before, nothing
+    saved); one a saved revision of the result already holds is kept.
 
     Args:
         id (UUID):
@@ -275,8 +275,8 @@ async def asyncio(
     saved again is the same variant, used now. Free; its files download under the image's unlock
     (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round,
     point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset,
-    outline, weight, crop, silhouette), is added once the image is unlocked (402 `unlock_required`
-    before, nothing saved); one a saved revision of the result already holds is kept.
+    outline, weight, crop), is added once the image is unlocked (402 `unlock_required` before, nothing
+    saved); one a saved revision of the result already holds is kept.
 
     Args:
         id (UUID):
