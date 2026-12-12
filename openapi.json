@@ -921,6 +921,13 @@
             "type": "boolean",
             "description": "A design file whose recognized words are editable `<text>` (id `<file>-text`). An editor shows them as type only when their font is installed; the file without it keeps them as outlines."
           },
+          "fonts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The fonts an `editableText` file needs installed, each by its full name (`Montserrat SemiBold`), all free. Empty for every other file, and for a conversion made before 2026-12-11."
+          },
           "bytes": {
             "type": "integer",
             "minimum": 0,
@@ -937,6 +944,7 @@
           "background",
           "currentColor",
           "editableText",
+          "fonts",
           "bytes",
           "default"
         ],

@@ -10,6 +10,10 @@ npx vecsnap https://example.com/logo.png --json
 Exit codes: 0 done · 1 the API refused (its code printed) · 2 a wrong command · 3 the image ended without a result.
 Docs: https://vecsnap.com/docs/sdks/cli
 
+## Changes in 0.6.0
+
+Built on `@vecsnap/sdk` 0.6.0 (the fonts an editable-text file needs). The commands are unchanged.
+
 ## Changes in 0.5.0
 
 Built on `@vecsnap/sdk` 0.5.0 (a PDF's page, the pages of an upload). The commands are unchanged; the package names its

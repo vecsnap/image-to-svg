@@ -17,6 +17,11 @@ A conversion that outlasts one call is waited for. Every refusal is a `VecSnapEr
 `vecsnap._generated` is generated from the API's document — every operation a key may call — and never edited by hand.
 Docs: https://vecsnap.com/docs/sdks/python
 
+## Changes in 0.6.0
+
+- A format says the `fonts` its `editable_text` file needs installed, each by its full name (`Montserrat SemiBold`),
+  all free; empty for every other file, and for a conversion made before 2026-12-11.
+
 ## Changes in 0.5.0
 
 - A PDF's page: creating a conversion takes `page` (counted from 1, default 1; a later page is a new image with its own

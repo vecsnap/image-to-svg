@@ -28,6 +28,8 @@ class Format:
         current_color (bool): A one-ink web file painted `currentColor`, so it follows the text color around it.
         editable_text (bool): A design file whose recognized words are editable `<text>` (id `<file>-text`). An editor
             shows them as type only when their font is installed; the file without it keeps them as outlines.
+        fonts (list[str]): The fonts an `editableText` file needs installed, each by its full name (`Montserrat
+            SemiBold`), all free. Empty for every other file, and for a conversion made before 2026-12-11.
         bytes_ (int): The file's size in bytes.
         default (bool): The profile's file, as the engine decided it. Exactly one per profile.
     """
@@ -37,6 +39,7 @@ class Format:
     background: FormatBackgroundType0 | None
     current_color: bool
     editable_text: bool
+    fonts: list[str]
     bytes_: int
     default: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -56,6 +59,8 @@ class Format:
 
         editable_text = self.editable_text
 
+        fonts = self.fonts
+
         bytes_ = self.bytes_
 
         default = self.default
@@ -69,6 +74,7 @@ class Format:
                 "background": background,
                 "currentColor": current_color,
                 "editableText": editable_text,
+                "fonts": fonts,
                 "bytes": bytes_,
                 "default": default,
             }
@@ -102,6 +108,8 @@ class Format:
 
         editable_text = d.pop("editableText")
 
+        fonts = cast(list[str], d.pop("fonts"))
+
         bytes_ = d.pop("bytes")
 
         default = d.pop("default")
@@ -112,6 +120,7 @@ class Format:
             background=background,
             current_color=current_color,
             editable_text=editable_text,
+            fonts=fonts,
             bytes_=bytes_,
             default=default,
         )

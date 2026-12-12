@@ -400,6 +400,10 @@ export type Format = {
      */
     editableText: boolean;
     /**
+     * The fonts an `editableText` file needs installed, each by its full name (`Montserrat SemiBold`), all free. Empty for every other file, and for a conversion made before 2026-12-11.
+     */
+    fonts: Array<string>;
+    /**
      * The file's size in bytes.
      */
     bytes: number;

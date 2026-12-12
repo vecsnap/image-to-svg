@@ -23,6 +23,11 @@ const event = await verifyWebhook(rawBody, request.headers, process.env.VECSNAP_
 Every other operation a key may call: `vecsnap.api.<operationId>(…)` — generated from the API's document.
 Docs: https://vecsnap.com/docs/sdks/node
 
+## Changes in 0.6.0
+
+- A format says the `fonts` its `editableText` file needs installed, each by its full name (`Montserrat SemiBold`),
+  all free; empty for every other file, and for a conversion made before 2026-12-11.
+
 ## Changes in 0.5.0
 
 - A PDF's page: `createConversion` takes `page` (counted from 1, default 1; a later page is a new image with its own

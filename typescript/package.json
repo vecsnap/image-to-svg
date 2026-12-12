@@ -1,6 +1,6 @@
 {
   "name": "@vecsnap/sdk",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Image to SVG from Node.js, Deno and Bun: PNG, JPG and WebP to clean, editable SVG in one call. No dependencies.",
   "license": "MIT",
   "type": "module",
@@ -45,7 +45,7 @@
     "typescript"
   ],
   "vecsnap": {
-    "contract": "558eb606679ffbd3"
+    "contract": "ad7a9140dc6c53ee"
   },
   "repository": {
     "type": "git",
