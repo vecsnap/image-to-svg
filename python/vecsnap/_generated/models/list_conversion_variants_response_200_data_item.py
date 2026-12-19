@@ -31,12 +31,15 @@ class ListConversionVariantsResponse200DataItem:
         colors (ListConversionVariantsResponse200DataItemColors): Its canonical mapping: lowercase, identity pairs
             dropped.
         used_at (datetime.datetime):
+        in_use (bool): Whether the result is this revision now: the last used, until its person goes back to the result
+            as converted. At most one is.
     """
 
     id: UUID
     edits: list[ListConversionVariantsResponse200DataItemEditsItem]
     colors: ListConversionVariantsResponse200DataItemColors
     used_at: datetime.datetime
+    in_use: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,6 +54,8 @@ class ListConversionVariantsResponse200DataItem:
 
         used_at = self.used_at.isoformat()
 
+        in_use = self.in_use
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -59,6 +64,7 @@ class ListConversionVariantsResponse200DataItem:
                 "edits": edits,
                 "colors": colors,
                 "usedAt": used_at,
+                "inUse": in_use,
             }
         )
 
@@ -91,11 +97,14 @@ class ListConversionVariantsResponse200DataItem:
 
         used_at = datetime.datetime.fromisoformat(d.pop("usedAt"))
 
+        in_use = d.pop("inUse")
+
         list_conversion_variants_response_200_data_item = cls(
             id=id,
             edits=edits,
             colors=colors,
             used_at=used_at,
+            in_use=in_use,
         )
 
         list_conversion_variants_response_200_data_item.additional_properties = d

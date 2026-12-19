@@ -29,6 +29,9 @@ if TYPE_CHECKING:
     from ..models.clean_options import CleanOptions
     from ..models.conversion_options import ConversionOptions
     from ..models.conversion_result import ConversionResult
+    from ..models.created_conversion_original_size_type_0 import (
+        CreatedConversionOriginalSizeType0,
+    )
     from ..models.crop import Crop
     from ..models.failure import Failure
 
@@ -68,6 +71,9 @@ class CreatedConversion:
         input_format (None | str): The format the uploaded bytes proved to be (png, jpeg, webp, avif, gif, bmp, tiff,
             svg, pdf, an OPEN set). Every conversion of one image is the same bytes, so one format. Null only for an upload
             the API did not mint.
+        original_size (CreatedConversionOriginalSizeType0 | None): Its original's size in pixels, as a page shows it:
+            upright, the crop's part, or its picture's own for a file no page shows as itself. Null while it runs, and on a
+            conversion made before it was kept.
         unlocked (bool): Whether its image is unlocked (1 credit, once per image): every format downloads, and every re-
             run of it is free. Derived from the ledger on every read.
         allowance (CreatedConversionAllowance): What it drew on: `credit` (it holds a credit to unlock its image), `own`
@@ -98,6 +104,7 @@ class CreatedConversion:
     image_id: None | UUID
     filename: None | str
     input_format: None | str
+    original_size: CreatedConversionOriginalSizeType0 | None
     unlocked: bool
     allowance: CreatedConversionAllowance
     engine_version: str
@@ -112,6 +119,9 @@ class CreatedConversion:
     def to_dict(self) -> dict[str, Any]:
         from ..models.clean_options import CleanOptions
         from ..models.conversion_result import ConversionResult
+        from ..models.created_conversion_original_size_type_0 import (
+            CreatedConversionOriginalSizeType0,
+        )
         from ..models.crop import Crop
         from ..models.failure import Failure
 
@@ -158,6 +168,12 @@ class CreatedConversion:
 
         input_format: None | str
         input_format = self.input_format
+
+        original_size: dict[str, Any] | None
+        if isinstance(self.original_size, CreatedConversionOriginalSizeType0):
+            original_size = self.original_size.to_dict()
+        else:
+            original_size = self.original_size
 
         unlocked = self.unlocked
 
@@ -207,6 +223,7 @@ class CreatedConversion:
                 "imageId": image_id,
                 "filename": filename,
                 "inputFormat": input_format,
+                "originalSize": original_size,
                 "unlocked": unlocked,
                 "allowance": allowance,
                 "engineVersion": engine_version,
@@ -226,6 +243,9 @@ class CreatedConversion:
         from ..models.clean_options import CleanOptions
         from ..models.conversion_options import ConversionOptions
         from ..models.conversion_result import ConversionResult
+        from ..models.created_conversion_original_size_type_0 import (
+            CreatedConversionOriginalSizeType0,
+        )
         from ..models.crop import Crop
         from ..models.failure import Failure
 
@@ -319,6 +339,25 @@ class CreatedConversion:
 
         input_format = _parse_input_format(d.pop("inputFormat"))
 
+        def _parse_original_size(
+            data: object,
+        ) -> CreatedConversionOriginalSizeType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                original_size_type_0 = CreatedConversionOriginalSizeType0.from_dict(
+                    data
+                )
+
+                return original_size_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CreatedConversionOriginalSizeType0 | None, data)
+
+        original_size = _parse_original_size(d.pop("originalSize"))
+
         unlocked = d.pop("unlocked")
 
         allowance = check_created_conversion_allowance(d.pop("allowance"))
@@ -391,6 +430,7 @@ class CreatedConversion:
             image_id=image_id,
             filename=filename,
             input_format=input_format,
+            original_size=original_size,
             unlocked=unlocked,
             allowance=allowance,
             engine_version=engine_version,

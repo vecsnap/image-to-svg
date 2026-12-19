@@ -146,6 +146,13 @@ export type Conversion = {
      */
     inputFormat: string | null;
     /**
+     * Its original's size in pixels, as a page shows it: upright, the crop's part, or its picture's own for a file no page shows as itself. Null while it runs, and on a conversion made before it was kept.
+     */
+    originalSize: {
+        width: number;
+        height: number;
+    } | null;
+    /**
      * Whether its image is unlocked (1 credit, once per image): every format downloads, and every re-run of it is free. Derived from the ledger on every read.
      */
     unlocked: boolean;
@@ -254,6 +261,13 @@ export type CreatedConversion = {
      */
     inputFormat: string | null;
     /**
+     * Its original's size in pixels, as a page shows it: upright, the crop's part, or its picture's own for a file no page shows as itself. Null while it runs, and on a conversion made before it was kept.
+     */
+    originalSize: {
+        width: number;
+        height: number;
+    } | null;
+    /**
      * Whether its image is unlocked (1 credit, once per image): every format downloads, and every re-run of it is free. Derived from the ledger on every read.
      */
     unlocked: boolean;
@@ -356,7 +370,7 @@ export type Error = {
  */
 export type Failure = {
     /**
-     * Why it ended, an OPEN set (today image_unreadable, crop_outside_image, image_too_large, out_of_memory, timed_out, engine_updating, input_missing, storage_error, engine_error, svg_not_cleanable, svg_links_outside, pdf_not_readable, pdf_not_cleanable, ai_without_pdf_copy, not_started, no_result, account_deleted): show `message` for a code you do not know.
+     * Why it ended, an OPEN set (today image_unreadable, crop_outside_image, image_too_large, out_of_memory, timed_out, engine_updating, input_missing, storage_error, engine_error, svg_not_cleanable, svg_links_outside, pdf_not_readable, pdf_not_cleanable, ai_without_pdf_copy, nothing_drawn, not_started, no_result, account_deleted): show `message` for a code you do not know.
      */
     code: string;
     /**
@@ -368,7 +382,7 @@ export type Failure = {
      */
     reference: string;
     /**
-     * What the file holds that its tool refused, each with how often (a Clean's `svg_not_cleanable`: "text": 2, "an image": 1, which the Redraw draws; either tool's `svg_links_outside`: what it links to in another file, which no tool fetches). Null otherwise.
+     * What the file holds that its tool refused, each with how often (a Clean's `svg_not_cleanable`: "text": 2, "an image": 1, which the Redraw draws; either tool's `svg_links_outside`: what it links to in another file, which no tool fetches; an SVG's `nothing_drawn`: its invisible shapes). Null otherwise.
      */
     reasons: {
         [key: string]: number;
@@ -606,6 +620,13 @@ export type ImageVersion = {
      */
     inputFormat: string | null;
     /**
+     * Its original's size in pixels, as a page shows it: upright, the crop's part, or its picture's own for a file no page shows as itself. Null while it runs, and on a conversion made before it was kept.
+     */
+    originalSize: {
+        width: number;
+        height: number;
+    } | null;
+    /**
      * Whether its image is unlocked (1 credit, once per image): every format downloads, and every re-run of it is free. Derived from the ledger on every read.
      */
     unlocked: boolean;
@@ -663,6 +684,102 @@ export type Link = {
      * Seconds the URL stays valid. Ask again for a fresh one.
      */
     expiresIn: number;
+};
+
+/**
+ * A conversion opened by its id: the conversion, with its pictures.
+ */
+export type OpenedConversion = {
+    object: 'conversion';
+    id: string;
+    /**
+     * False for a test key's conversion, which ran on a sample and spent nothing.
+     */
+    livemode: boolean;
+    /**
+     * `waiting` (in line behind your running ones), `queued`, `processing`, then `completed`, `failed`, `expired` (it outlived its time and was ended), or `canceled` (stopped while waiting).
+     */
+    status: 'waiting' | 'queued' | 'processing' | 'completed' | 'failed' | 'expired' | 'canceled';
+    /**
+     * What a running conversion is doing now: the latest phase it reported, in order prepare, segment, paint, trace, fit, text, shapes, finish, compare (`compare`: a second version is drawn to compare). An OPEN set: show your own words for the ones you know. Never a percentage: nobody can say how long is left.
+     */
+    phase: string | null;
+    tool: Tool;
+    /**
+     * The part of the upload drawn, or null for all of it.
+     */
+    crop: Crop | null;
+    /**
+     * The page of a PDF drawn, counted from 1; null for an upload that is no PDF.
+     */
+    page: number | null;
+    /**
+     * The preset a Redraw was made with. A Clean has none and reads `clean` here: `tool` says what it does.
+     */
+    preset: string;
+    options: ConversionOptions;
+    /**
+     * A Clean's settings as asked (only those that differ from the defaults); null for a Redraw.
+     */
+    cleanOptions: CleanOptions | null;
+    /**
+     * Its image in the library: every conversion of the same bytes is a version of one image.
+     */
+    imageId: string | null;
+    /**
+     * The uploaded file's name, cleaned: the files download as `<filename>.svg` (`<filename>-<format>.svg` for every other format). Null if none was sent.
+     */
+    filename: string | null;
+    /**
+     * The format the uploaded bytes proved to be (png, jpeg, webp, avif, gif, bmp, tiff, svg, pdf, an OPEN set). Every conversion of one image is the same bytes, so one format. Null only for an upload the API did not mint.
+     */
+    inputFormat: string | null;
+    /**
+     * Its original's size in pixels, as a page shows it: upright, the crop's part, or its picture's own for a file no page shows as itself. Null while it runs, and on a conversion made before it was kept.
+     */
+    originalSize: {
+        width: number;
+        height: number;
+    } | null;
+    /**
+     * Whether its image is unlocked (1 credit, once per image): every format downloads, and every re-run of it is free. Derived from the ledger on every read.
+     */
+    unlocked: boolean;
+    /**
+     * What it drew on: `credit` (it holds a credit to unlock its image), `own` or `shared` (a free conversion, counted by the daily caps).
+     */
+    allowance: 'credit' | 'own' | 'shared';
+    /**
+     * The engine that made it. A newer one may redraw the image better: convert it again to see.
+     */
+    engineVersion: string;
+    /**
+     * Set once it is `completed`; null before, and on every other ending.
+     */
+    result: ConversionResult | null;
+    /**
+     * Set on `failed` and `expired`; null otherwise.
+     */
+    failure: Failure | null;
+    /**
+     * When the uploaded file was deleted, or null while it is kept: at least 7 full UTC days, then swept. Results never are.
+     */
+    inputDeletedAt: string | null;
+    createdAt: string;
+    updatedAt: string;
+    /**
+     * Its pictures, signed for the hour. Not checked in the store: one that does not load, or another background's, is asked of GET /conversions/{id}/preview and /original.
+     */
+    pictures: {
+        /**
+         * Its default web file's picture once it is `completed`; null before, and on every other ending.
+         */
+        drawing: Picture | null;
+        /**
+         * Its original's: the one kept with the result, or the upload while it runs, where a page can show it. Always null for a connected app: the original is the account's own.
+         */
+        original: Picture | null;
+    };
 };
 
 /**
@@ -772,6 +889,13 @@ export type Vectorized = {
      * The format the uploaded bytes proved to be (png, jpeg, webp, avif, gif, bmp, tiff, svg, pdf, an OPEN set). Every conversion of one image is the same bytes, so one format. Null only for an upload the API did not mint.
      */
     inputFormat: string | null;
+    /**
+     * Its original's size in pixels, as a page shows it: upright, the crop's part, or its picture's own for a file no page shows as itself. Null while it runs, and on a conversion made before it was kept.
+     */
+    originalSize: {
+        width: number;
+        height: number;
+    } | null;
     /**
      * Whether its image is unlocked (1 credit, once per image): every format downloads, and every re-run of it is free. Derived from the ledger on every read.
      */
@@ -1860,7 +1984,7 @@ export type GetConversionResponses = {
     /**
      * The conversion.
      */
-    200: Conversion;
+    200: OpenedConversion;
 };
 
 export type GetConversionResponse = GetConversionResponses[keyof GetConversionResponses];
@@ -2207,13 +2331,13 @@ export type DownloadConversionData = {
          * A format's id from `result.formats`; the web default when left out.
          */
         format?: string;
-        as?: 'svg' | 'pdf' | 'png' | 'cut' | 'dxf' | 'eps' | 'ai' | 'plot' | 'plot-dxf' | 'layers' | 'stl' | '3mf';
+        as?: 'svg' | 'pdf' | 'png' | 'cut' | 'dxf' | 'eps' | 'ai' | 'plot' | 'plot-dxf' | 'layers' | 'stl' | '3mf' | 'stencil';
         /**
          * With `as=png` only: the picture's long side in px (2048 when left out).
          */
         size?: '2048' | '4096' | '8192';
         /**
-         * With `as=dxf` or `as=plot-dxf` only: the drawing's units (mm when left out; a DXF R12 cannot name them: the file's name does).
+         * With `as=dxf`, `as=plot-dxf` or `as=cut` only: the drawing's units (mm when left out; a DXF R12 cannot name them: the file's name does). A cut-ready SVG asked with `units` or `width` says its real size in them; with neither, its size in pixels.
          */
         units?: 'mm' | 'in';
         /**
@@ -2225,7 +2349,7 @@ export type DownloadConversionData = {
          */
         height?: string;
         /**
-         * With `as=dxf`, `as=plot-dxf`, `as=stl` or `as=3mf` only: the width the drawing is made at, in the file's units (a DXF's `units`, a print's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch), its height following its shape; as drawn when left out.
+         * With `as=cut`, `as=dxf`, `as=plot-dxf`, `as=stl`, `as=3mf` or `as=stencil` only: the width the drawing is made at, in the file's units (a DXF's or a cut file's `units`, a print's or a stencil's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch), its height following its shape; as drawn when left out.
          */
         width?: string;
         /**
@@ -2244,6 +2368,18 @@ export type DownloadConversionData = {
          * With `as=stl` or `as=3mf` only: a height per color, `rrggbb:mm` pairs comma-joined (each a height as `height` takes); a color not named takes `height`.
          */
         heights?: string;
+        /**
+         * With `as=stencil` only: the sheet as an SVG at its real size, or as a DXF in millimeters (`svg` when left out).
+         */
+        file?: 'svg' | 'dxf';
+        /**
+         * A stencil's only: how wide its bridges are, in mm (0.5 to 10, in tenths; 2 when left out).
+         */
+        bridge?: string;
+        /**
+         * A stencil's only: the colors it cuts, `rrggbb` comma-joined, each one the drawing draws; what stands off the paper when left out.
+         */
+        inks?: string;
         /**
          * A revision of the result (POST /conversions/{id}/variants): the file under its edits and colors. A `currentColor` file takes its edits, never its colors (a recolor alone: 400 `format_unavailable`).
          */
@@ -2943,6 +3079,203 @@ export type GetConversionSizeResponses = {
 };
 
 export type GetConversionSizeResponse = GetConversionSizeResponses[keyof GetConversionSizeResponses];
+
+export type GetConversionStencilData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query: {
+        /**
+         * A design file's id (of outlines).
+         */
+        format: string;
+        /**
+         * How wide the DRAWING is made, in mm (in tenths; the sheet, its margins in, at most 600 mm); as drawn when left out.
+         */
+        width?: string;
+        /**
+         * A stencil's only: how wide its bridges are, in mm (0.5 to 10, in tenths; 2 when left out).
+         */
+        bridge?: string;
+        /**
+         * A stencil's only: the colors it cuts, `rrggbb` comma-joined, each one the drawing draws; what stands off the paper when left out.
+         */
+        inks?: string;
+        /**
+         * A revision of the result (POST /conversions/{id}/variants): its stencil, under its edits and colors.
+         */
+        variant?: string;
+    };
+    url: '/conversions/{id}/stencil';
+};
+
+export type GetConversionStencilErrors = {
+    /**
+     * - `invalid_id`: An id in the path is not a UUID. Use the id exactly as the API returned it.
+     * - `invalid_request`: A field is missing, has the wrong type, or is not one this endpoint takes. Read the message: it names the field. Fix it and send again.
+     * - `format_unavailable`: This result has no file in that format. Ask for one of the formats the conversion lists.
+     * - `file_not_makeable`: The engine cannot make this drawing into that file: it is too detailed to make in time, or some of its pieces cannot be cut apart cleanly, or drawn in that format. Download the drawing in another format. The design file and its PDF always download.
+     * - `invalid_edits`: A shape edit is not one the engine knows, or is out of its form. Read the message: it names the edit and its field.
+     */
+    400: Error & {
+        error?: {
+            code?: 'invalid_id' | 'invalid_request' | 'format_unavailable' | 'file_not_makeable' | 'invalid_edits';
+        };
+    };
+    /**
+     * - `unauthenticated`: Nobody is signed in, or the session or key is not valid. Sign in again, or send a valid key as Authorization: Bearer.
+     * - `email_refused`: We do not open accounts for that email domain. Use another address.
+     * - `email_unverified`: The sign-in provider has not verified this email address. Verify the address with the provider, or sign in with the email code.
+     * - `account_exists`: An account already holds this email address under another spelling. Sign in with that account.
+     * - `account_stopped`: This account is paused by VecSnap: it and its keys are answered nothing until it is resumed. Write to VecSnap's support to talk about it.
+     * - `invalid_api_key`: The API key is unknown, revoked, past its end, or mistyped. Copy the key again, or make a new one on the developer page.
+     * - `invalid_pass`: This app's sign-in is unknown, ended or past its hour. Refresh it, or connect the app to VecSnap again.
+     */
+    401: Error & {
+        error?: {
+            code?: 'unauthenticated' | 'email_refused' | 'email_unverified' | 'account_exists' | 'account_stopped' | 'invalid_api_key' | 'invalid_pass';
+        };
+    };
+    /**
+     * - `email_unverified`: The sign-in provider has not verified this email address. Verify the address with the provider, or sign in with the email code.
+     * - `account_stopped`: This account is paused by VecSnap: it and its keys are answered nothing until it is resumed. Write to VecSnap's support to talk about it.
+     * - `plan_required`: Live API keys and live webhooks come with the Pro plan, and this account is not on Pro. Choose Pro, or use test mode: it is free.
+     * - `pass_not_allowed`: A connected app cannot do this: it converts and takes its own files, nothing else. Do it on vecsnap.com, signed in.
+     */
+    403: Error & {
+        error?: {
+            code?: 'email_unverified' | 'account_stopped' | 'plan_required' | 'pass_not_allowed';
+        };
+    };
+    /**
+     * - `not_found`: There is nothing at that id for this caller. Check the id. Another account's objects read as not found too.
+     * - `variant_not_found`: There is no such revision of this result. Use a variant id this result listed.
+     */
+    404: Error & {
+        error?: {
+            code?: 'not_found' | 'variant_not_found';
+        };
+    };
+    /**
+     * - `account_exists`: An account already holds this email address under another spelling. Sign in with that account.
+     * - `not_ready`: The conversion is still running. Wait for it to finish (a webhook, the events stream, or a read), then ask again.
+     * - `conversion_failed`: The conversion ended without a result. Convert the image again. Converting is free.
+     * - `result_outdated`: This result was made before files were kept per format. Convert the image again.
+     * - `not_in_test_mode`: Test mode makes the conversion and its SVG files only. Use a live key for it, or test the conversion and its SVG files.
+     */
+    409: Error & {
+        error?: {
+            code?: 'account_exists' | 'not_ready' | 'conversion_failed' | 'result_outdated' | 'not_in_test_mode';
+        };
+    };
+    /**
+     * - `email_refused`: We do not open accounts for that email domain. Use another address.
+     */
+    422: Error & {
+        error?: {
+            code?: 'email_refused';
+        };
+    };
+    /**
+     * - `rate_limited`: Too many requests in a short time. Wait the Retry-After seconds, then send it again.
+     * - `derive_busy`: Another picture of yours is being made right now: one at a time per account. Nothing was done. Send it again in a moment (Retry-After).
+     * - `compute_limit_reached`: Today's editing time for your account (or your guest address) is used: nothing was made. Come back after Retry-After (UTC midnight).
+     * - `editing_capacity_reached`: Everyone's free editing for today is used: nothing was made. Come back after Retry-After (UTC midnight), or take a plan: a customer's editing is its own.
+     */
+    429: Error & {
+        error?: {
+            code?: 'rate_limited' | 'derive_busy' | 'compute_limit_reached' | 'editing_capacity_reached';
+        };
+    };
+    /**
+     * - `internal_error`: Something failed on our side. Send it again. If it keeps failing, quote the requestId to support.
+     */
+    500: Error & {
+        error?: {
+            code?: 'internal_error';
+        };
+    };
+    /**
+     * - `derive_failed`: A preview file could not be made just now. Try again. The coarser picture still shows.
+     */
+    502: Error & {
+        error?: {
+            code?: 'derive_failed';
+        };
+    };
+    /**
+     * - `auth_unavailable`: We could not check who you are just now. You are not signed out. Send it again in a few seconds.
+     */
+    503: Error & {
+        error?: {
+            code?: 'auth_unavailable';
+        };
+    };
+};
+
+export type GetConversionStencilError = GetConversionStencilErrors[keyof GetConversionStencilErrors];
+
+export type GetConversionStencilResponses = {
+    /**
+     * The stencil's picture and what holds it.
+     */
+    200: {
+        /**
+         * Served from the storage domain; valid for `expiresIn` seconds.
+         */
+        url: string;
+        /**
+         * Seconds the URL stays valid. Ask again for a fresh one.
+         */
+        expiresIn: number;
+        /**
+         * Inside pieces the cut would free.
+         */
+        islands: number;
+        /**
+         * Bridges that hold them.
+         */
+        bridges: number;
+        /**
+         * Inside pieces too small to hold: cut away with the drawing.
+         */
+        removed: number;
+        sheet: {
+            /**
+             * Millimeters across, its margin in.
+             */
+            width: number;
+            /**
+             * Millimeters down, its margin in.
+             */
+            height: number;
+        };
+        /**
+         * What the sheet cuts, in the drawing's own frame at the size made: the sheet is this box with its margin round it.
+         */
+        ink: {
+            /**
+             * Millimeters from the drawing's left edge.
+             */
+            left: number;
+            /**
+             * Millimeters from the drawing's top edge.
+             */
+            top: number;
+            /**
+             * Millimeters across.
+             */
+            width: number;
+            /**
+             * Millimeters down.
+             */
+            height: number;
+        };
+    };
+};
+
+export type GetConversionStencilResponse = GetConversionStencilResponses[keyof GetConversionStencilResponses];
 
 export type GetConversionTilesData = {
     body: {
@@ -4935,6 +5268,10 @@ export type ListConversionVariantsResponses = {
                 [key: string]: string;
             };
             usedAt: string;
+            /**
+             * Whether the result is this revision now: the last used, until its person goes back to the result as converted. At most one is.
+             */
+            inUse: boolean;
         }>;
         /**
          * Whether a next page exists.
@@ -5121,10 +5458,118 @@ export type CreateConversionVariantResponses = {
             [key: string]: string;
         };
         usedAt: string;
+        /**
+         * Whether the result is this revision now: the last used, until its person goes back to the result as converted. At most one is.
+         */
+        inUse: boolean;
     };
 };
 
 export type CreateConversionVariantResponse = CreateConversionVariantResponses[keyof CreateConversionVariantResponses];
+
+export type LeaveConversionVariantsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/conversions/{id}/variants/in-use';
+};
+
+export type LeaveConversionVariantsErrors = {
+    /**
+     * - `invalid_id`: An id in the path is not a UUID. Use the id exactly as the API returned it.
+     */
+    400: Error & {
+        error?: {
+            code?: 'invalid_id';
+        };
+    };
+    /**
+     * - `unauthenticated`: Nobody is signed in, or the session or key is not valid. Sign in again, or send a valid key as Authorization: Bearer.
+     * - `email_refused`: We do not open accounts for that email domain. Use another address.
+     * - `email_unverified`: The sign-in provider has not verified this email address. Verify the address with the provider, or sign in with the email code.
+     * - `account_exists`: An account already holds this email address under another spelling. Sign in with that account.
+     * - `account_stopped`: This account is paused by VecSnap: it and its keys are answered nothing until it is resumed. Write to VecSnap's support to talk about it.
+     * - `invalid_api_key`: The API key is unknown, revoked, past its end, or mistyped. Copy the key again, or make a new one on the developer page.
+     * - `invalid_pass`: This app's sign-in is unknown, ended or past its hour. Refresh it, or connect the app to VecSnap again.
+     */
+    401: Error & {
+        error?: {
+            code?: 'unauthenticated' | 'email_refused' | 'email_unverified' | 'account_exists' | 'account_stopped' | 'invalid_api_key' | 'invalid_pass';
+        };
+    };
+    /**
+     * - `email_unverified`: The sign-in provider has not verified this email address. Verify the address with the provider, or sign in with the email code.
+     * - `account_stopped`: This account is paused by VecSnap: it and its keys are answered nothing until it is resumed. Write to VecSnap's support to talk about it.
+     * - `plan_required`: Live API keys and live webhooks come with the Pro plan, and this account is not on Pro. Choose Pro, or use test mode: it is free.
+     * - `pass_not_allowed`: A connected app cannot do this: it converts and takes its own files, nothing else. Do it on vecsnap.com, signed in.
+     */
+    403: Error & {
+        error?: {
+            code?: 'email_unverified' | 'account_stopped' | 'plan_required' | 'pass_not_allowed';
+        };
+    };
+    /**
+     * - `not_found`: There is nothing at that id for this caller. Check the id. Another account's objects read as not found too.
+     */
+    404: Error & {
+        error?: {
+            code?: 'not_found';
+        };
+    };
+    /**
+     * - `account_exists`: An account already holds this email address under another spelling. Sign in with that account.
+     */
+    409: Error & {
+        error?: {
+            code?: 'account_exists';
+        };
+    };
+    /**
+     * - `email_refused`: We do not open accounts for that email domain. Use another address.
+     */
+    422: Error & {
+        error?: {
+            code?: 'email_refused';
+        };
+    };
+    /**
+     * - `rate_limited`: Too many requests in a short time. Wait the Retry-After seconds, then send it again.
+     */
+    429: Error & {
+        error?: {
+            code?: 'rate_limited';
+        };
+    };
+    /**
+     * - `internal_error`: Something failed on our side. Send it again. If it keeps failing, quote the requestId to support.
+     */
+    500: Error & {
+        error?: {
+            code?: 'internal_error';
+        };
+    };
+    /**
+     * - `auth_unavailable`: We could not check who you are just now. You are not signed out. Send it again in a few seconds.
+     */
+    503: Error & {
+        error?: {
+            code?: 'auth_unavailable';
+        };
+    };
+};
+
+export type LeaveConversionVariantsError = LeaveConversionVariantsErrors[keyof LeaveConversionVariantsErrors];
+
+export type LeaveConversionVariantsResponses = {
+    /**
+     * Gone back.
+     */
+    204: void;
+};
+
+export type LeaveConversionVariantsResponse = LeaveConversionVariantsResponses[keyof LeaveConversionVariantsResponses];
 
 export type GetConversionFeedbackData = {
     body?: never;

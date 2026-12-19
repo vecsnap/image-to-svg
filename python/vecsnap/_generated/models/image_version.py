@@ -28,6 +28,9 @@ if TYPE_CHECKING:
     from ..models.conversion_result import ConversionResult
     from ..models.crop import Crop
     from ..models.failure import Failure
+    from ..models.image_version_original_size_type_0 import (
+        ImageVersionOriginalSizeType0,
+    )
     from ..models.picture import Picture
 
 
@@ -66,6 +69,9 @@ class ImageVersion:
         input_format (None | str): The format the uploaded bytes proved to be (png, jpeg, webp, avif, gif, bmp, tiff,
             svg, pdf, an OPEN set). Every conversion of one image is the same bytes, so one format. Null only for an upload
             the API did not mint.
+        original_size (ImageVersionOriginalSizeType0 | None): Its original's size in pixels, as a page shows it:
+            upright, the crop's part, or its picture's own for a file no page shows as itself. Null while it runs, and on a
+            conversion made before it was kept.
         unlocked (bool): Whether its image is unlocked (1 credit, once per image): every format downloads, and every re-
             run of it is free. Derived from the ledger on every read.
         allowance (ImageVersionAllowance): What it drew on: `credit` (it holds a credit to unlock its image), `own` or
@@ -95,6 +101,7 @@ class ImageVersion:
     image_id: None | UUID
     filename: None | str
     input_format: None | str
+    original_size: ImageVersionOriginalSizeType0 | None
     unlocked: bool
     allowance: ImageVersionAllowance
     engine_version: str
@@ -111,6 +118,9 @@ class ImageVersion:
         from ..models.conversion_result import ConversionResult
         from ..models.crop import Crop
         from ..models.failure import Failure
+        from ..models.image_version_original_size_type_0 import (
+            ImageVersionOriginalSizeType0,
+        )
         from ..models.picture import Picture
 
         object_ = self.object_
@@ -156,6 +166,12 @@ class ImageVersion:
 
         input_format: None | str
         input_format = self.input_format
+
+        original_size: dict[str, Any] | None
+        if isinstance(self.original_size, ImageVersionOriginalSizeType0):
+            original_size = self.original_size.to_dict()
+        else:
+            original_size = self.original_size
 
         unlocked = self.unlocked
 
@@ -209,6 +225,7 @@ class ImageVersion:
                 "imageId": image_id,
                 "filename": filename,
                 "inputFormat": input_format,
+                "originalSize": original_size,
                 "unlocked": unlocked,
                 "allowance": allowance,
                 "engineVersion": engine_version,
@@ -230,6 +247,9 @@ class ImageVersion:
         from ..models.conversion_result import ConversionResult
         from ..models.crop import Crop
         from ..models.failure import Failure
+        from ..models.image_version_original_size_type_0 import (
+            ImageVersionOriginalSizeType0,
+        )
         from ..models.picture import Picture
 
         d = dict(src_dict)
@@ -322,6 +342,21 @@ class ImageVersion:
 
         input_format = _parse_input_format(d.pop("inputFormat"))
 
+        def _parse_original_size(data: object) -> ImageVersionOriginalSizeType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                original_size_type_0 = ImageVersionOriginalSizeType0.from_dict(data)
+
+                return original_size_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ImageVersionOriginalSizeType0 | None, data)
+
+        original_size = _parse_original_size(d.pop("originalSize"))
+
         unlocked = d.pop("unlocked")
 
         allowance = check_image_version_allowance(d.pop("allowance"))
@@ -407,6 +442,7 @@ class ImageVersion:
             image_id=image_id,
             filename=filename,
             input_format=input_format,
+            original_size=original_size,
             unlocked=unlocked,
             allowance=allowance,
             engine_version=engine_version,

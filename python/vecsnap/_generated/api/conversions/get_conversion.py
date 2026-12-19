@@ -7,8 +7,8 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.conversion import Conversion
 from ...models.error import Error
+from ...models.opened_conversion import OpenedConversion
 from ...types import Response
 
 
@@ -28,9 +28,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Conversion | Error | None:
+) -> Error | OpenedConversion | None:
     if response.status_code == 200:
-        response_200 = Conversion.from_dict(response.json())
+        response_200 = OpenedConversion.from_dict(response.json())
 
         return response_200
 
@@ -87,7 +87,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Conversion | Error]:
+) -> Response[Error | OpenedConversion]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -100,7 +100,7 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Response[Conversion | Error]:
+) -> Response[Error | OpenedConversion]:
     """Retrieve a conversion
 
      A permalink: for the slow tail this is the normal way a conversion is seen, and it answers the same
@@ -114,7 +114,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Conversion | Error]
+        Response[Error | OpenedConversion]
     """
 
     kwargs = _get_kwargs(
@@ -132,7 +132,7 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Conversion | Error | None:
+) -> Error | OpenedConversion | None:
     """Retrieve a conversion
 
      A permalink: for the slow tail this is the normal way a conversion is seen, and it answers the same
@@ -146,7 +146,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Conversion | Error
+        Error | OpenedConversion
     """
 
     return sync_detailed(
@@ -159,7 +159,7 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Response[Conversion | Error]:
+) -> Response[Error | OpenedConversion]:
     """Retrieve a conversion
 
      A permalink: for the slow tail this is the normal way a conversion is seen, and it answers the same
@@ -173,7 +173,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Conversion | Error]
+        Response[Error | OpenedConversion]
     """
 
     kwargs = _get_kwargs(
@@ -189,7 +189,7 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
-) -> Conversion | Error | None:
+) -> Error | OpenedConversion | None:
     """Retrieve a conversion
 
      A permalink: for the slow tail this is the normal way a conversion is seen, and it answers the same
@@ -203,7 +203,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Conversion | Error
+        Error | OpenedConversion
     """
 
     return (

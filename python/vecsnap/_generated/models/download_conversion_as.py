@@ -11,6 +11,7 @@ DownloadConversionAs = Literal[
     "plot",
     "plot-dxf",
     "png",
+    "stencil",
     "stl",
     "svg",
 ]
@@ -26,6 +27,7 @@ DOWNLOAD_CONVERSION_AS_VALUES: set[DownloadConversionAs] = {
     "plot",
     "plot-dxf",
     "png",
+    "stencil",
     "stl",
     "svg",
 }

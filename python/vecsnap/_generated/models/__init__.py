@@ -10,6 +10,7 @@ from .conversion import Conversion
 from .conversion_allowance import ConversionAllowance
 from .conversion_options import ConversionOptions
 from .conversion_options_line_ends import ConversionOptionsLineEnds
+from .conversion_original_size_type_0 import ConversionOriginalSizeType0
 from .conversion_result import ConversionResult
 from .conversion_status import ConversionStatus
 from .create_conversion_body import CreateConversionBody
@@ -50,6 +51,7 @@ from .create_upload_body_content_type import CreateUploadBodyContentType
 from .create_upload_response_200 import CreateUploadResponse200
 from .created_conversion import CreatedConversion
 from .created_conversion_allowance import CreatedConversionAllowance
+from .created_conversion_original_size_type_0 import CreatedConversionOriginalSizeType0
 from .created_conversion_status import CreatedConversionStatus
 from .credit_history_entry import CreditHistoryEntry
 from .credit_history_entry_kind import CreditHistoryEntryKind
@@ -68,6 +70,7 @@ from .delete_images_response_200_outcomes_item_outcome import (
 )
 from .delete_palette_response_200 import DeletePaletteResponse200
 from .download_conversion_as import DownloadConversionAs
+from .download_conversion_file import DownloadConversionFile
 from .download_conversion_plate import DownloadConversionPlate
 from .download_conversion_response_200 import DownloadConversionResponse200
 from .download_conversion_retrace import DownloadConversionRetrace
@@ -173,6 +176,11 @@ from .get_conversion_size_response_200_kept_type_0 import (
 from .get_conversion_size_response_200_none_type_0 import (
     GetConversionSizeResponse200NoneType0,
 )
+from .get_conversion_stencil_response_200 import GetConversionStencilResponse200
+from .get_conversion_stencil_response_200_ink import GetConversionStencilResponse200Ink
+from .get_conversion_stencil_response_200_sheet import (
+    GetConversionStencilResponse200Sheet,
+)
 from .get_conversion_tile_batch_body import GetConversionTileBatchBody
 from .get_conversion_tile_batch_body_asks_item import GetConversionTileBatchBodyAsksItem
 from .get_conversion_tile_batch_response_200 import GetConversionTileBatchResponse200
@@ -198,6 +206,7 @@ from .image_list import ImageList
 from .image_state import ImageState
 from .image_version import ImageVersion
 from .image_version_allowance import ImageVersionAllowance
+from .image_version_original_size_type_0 import ImageVersionOriginalSizeType0
 from .image_version_status import ImageVersionStatus
 from .library_counts import LibraryCounts
 from .lift_conversion_shape_response_200 import LiftConversionShapeResponse200
@@ -223,6 +232,11 @@ from .list_upload_pages_response_200 import ListUploadPagesResponse200
 from .list_upload_pages_response_200_pages_item import (
     ListUploadPagesResponse200PagesItem,
 )
+from .opened_conversion import OpenedConversion
+from .opened_conversion_allowance import OpenedConversionAllowance
+from .opened_conversion_original_size_type_0 import OpenedConversionOriginalSizeType0
+from .opened_conversion_pictures import OpenedConversionPictures
+from .opened_conversion_status import OpenedConversionStatus
 from .original_facts import OriginalFacts
 from .palette import Palette
 from .picture import Picture
@@ -273,6 +287,7 @@ from .vectorize_json_body_preset import VectorizeJsonBodyPreset
 from .vectorized import Vectorized
 from .vectorized_allowance import VectorizedAllowance
 from .vectorized_files import VectorizedFiles
+from .vectorized_original_size_type_0 import VectorizedOriginalSizeType0
 from .vectorized_status import VectorizedStatus
 from .webhook_event import WebhookEvent
 from .webhook_event_type import WebhookEventType
@@ -288,6 +303,7 @@ __all__ = (
     "ConversionAllowance",
     "ConversionOptions",
     "ConversionOptionsLineEnds",
+    "ConversionOriginalSizeType0",
     "ConversionResult",
     "ConversionStatus",
     "CreateConversionBody",
@@ -318,6 +334,7 @@ __all__ = (
     "CreateUploadResponse200",
     "CreatedConversion",
     "CreatedConversionAllowance",
+    "CreatedConversionOriginalSizeType0",
     "CreatedConversionStatus",
     "CreditHistoryEntry",
     "CreditHistoryEntryKind",
@@ -332,6 +349,7 @@ __all__ = (
     "DeleteImagesResponse200OutcomesItemOutcome",
     "DeletePaletteResponse200",
     "DownloadConversionAs",
+    "DownloadConversionFile",
     "DownloadConversionPlate",
     "DownloadConversionResponse200",
     "DownloadConversionRetrace",
@@ -383,6 +401,9 @@ __all__ = (
     "GetConversionSizeResponse200DroppedType0",
     "GetConversionSizeResponse200KeptType0",
     "GetConversionSizeResponse200NoneType0",
+    "GetConversionStencilResponse200",
+    "GetConversionStencilResponse200Ink",
+    "GetConversionStencilResponse200Sheet",
     "GetConversionTileBatchBody",
     "GetConversionTileBatchBodyAsksItem",
     "GetConversionTileBatchResponse200",
@@ -402,6 +423,7 @@ __all__ = (
     "ImageState",
     "ImageVersion",
     "ImageVersionAllowance",
+    "ImageVersionOriginalSizeType0",
     "ImageVersionStatus",
     "LibraryCounts",
     "LiftConversionShapeResponse200",
@@ -419,6 +441,11 @@ __all__ = (
     "ListPalettesResponse200",
     "ListUploadPagesResponse200",
     "ListUploadPagesResponse200PagesItem",
+    "OpenedConversion",
+    "OpenedConversionAllowance",
+    "OpenedConversionOriginalSizeType0",
+    "OpenedConversionPictures",
+    "OpenedConversionStatus",
     "OriginalFacts",
     "Palette",
     "Picture",
@@ -457,6 +484,7 @@ __all__ = (
     "Vectorized",
     "VectorizedAllowance",
     "VectorizedFiles",
+    "VectorizedOriginalSizeType0",
     "VectorizedStatus",
     "WebhookEvent",
     "WebhookEventType",

@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from ..models.crop import Crop
     from ..models.failure import Failure
     from ..models.vectorized_files import VectorizedFiles
+    from ..models.vectorized_original_size_type_0 import VectorizedOriginalSizeType0
 
 
 T = TypeVar("T", bound="Vectorized")
@@ -66,6 +67,9 @@ class Vectorized:
         input_format (None | str): The format the uploaded bytes proved to be (png, jpeg, webp, avif, gif, bmp, tiff,
             svg, pdf, an OPEN set). Every conversion of one image is the same bytes, so one format. Null only for an upload
             the API did not mint.
+        original_size (None | VectorizedOriginalSizeType0): Its original's size in pixels, as a page shows it: upright,
+            the crop's part, or its picture's own for a file no page shows as itself. Null while it runs, and on a
+            conversion made before it was kept.
         unlocked (bool): Whether its image is unlocked (1 credit, once per image): every format downloads, and every re-
             run of it is free. Derived from the ledger on every read.
         allowance (VectorizedAllowance): What it drew on: `credit` (it holds a credit to unlock its image), `own` or
@@ -97,6 +101,7 @@ class Vectorized:
     image_id: None | UUID
     filename: None | str
     input_format: None | str
+    original_size: None | VectorizedOriginalSizeType0
     unlocked: bool
     allowance: VectorizedAllowance
     engine_version: str
@@ -114,6 +119,9 @@ class Vectorized:
         from ..models.conversion_result import ConversionResult
         from ..models.crop import Crop
         from ..models.failure import Failure
+        from ..models.vectorized_original_size_type_0 import (
+            VectorizedOriginalSizeType0,
+        )
 
         object_ = self.object_
 
@@ -158,6 +166,12 @@ class Vectorized:
 
         input_format: None | str
         input_format = self.input_format
+
+        original_size: dict[str, Any] | None
+        if isinstance(self.original_size, VectorizedOriginalSizeType0):
+            original_size = self.original_size.to_dict()
+        else:
+            original_size = self.original_size
 
         unlocked = self.unlocked
 
@@ -209,6 +223,7 @@ class Vectorized:
                 "imageId": image_id,
                 "filename": filename,
                 "inputFormat": input_format,
+                "originalSize": original_size,
                 "unlocked": unlocked,
                 "allowance": allowance,
                 "engineVersion": engine_version,
@@ -232,6 +247,9 @@ class Vectorized:
         from ..models.crop import Crop
         from ..models.failure import Failure
         from ..models.vectorized_files import VectorizedFiles
+        from ..models.vectorized_original_size_type_0 import (
+            VectorizedOriginalSizeType0,
+        )
 
         d = dict(src_dict)
         object_ = cast(Literal["conversion"], d.pop("object"))
@@ -323,6 +341,21 @@ class Vectorized:
 
         input_format = _parse_input_format(d.pop("inputFormat"))
 
+        def _parse_original_size(data: object) -> None | VectorizedOriginalSizeType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                original_size_type_0 = VectorizedOriginalSizeType0.from_dict(data)
+
+                return original_size_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | VectorizedOriginalSizeType0, data)
+
+        original_size = _parse_original_size(d.pop("originalSize"))
+
         unlocked = d.pop("unlocked")
 
         allowance = check_vectorized_allowance(d.pop("allowance"))
@@ -397,6 +430,7 @@ class Vectorized:
             image_id=image_id,
             filename=filename,
             input_format=input_format,
+            original_size=original_size,
             unlocked=unlocked,
             allowance=allowance,
             engine_version=engine_version,

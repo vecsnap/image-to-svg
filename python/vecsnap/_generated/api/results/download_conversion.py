@@ -10,6 +10,9 @@ from ...client import AuthenticatedClient, Client
 from ...models.download_conversion_as import (
     DownloadConversionAs,
 )
+from ...models.download_conversion_file import (
+    DownloadConversionFile,
+)
 from ...models.download_conversion_plate import (
     DownloadConversionPlate,
 )
@@ -41,6 +44,9 @@ def _get_kwargs(
     plate_mm: str | Unset = UNSET,
     margin: str | Unset = UNSET,
     heights: str | Unset = UNSET,
+    file: DownloadConversionFile | Unset = UNSET,
+    bridge: str | Unset = UNSET,
+    inks: str | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
 
@@ -87,6 +93,16 @@ def _get_kwargs(
     params["margin"] = margin
 
     params["heights"] = heights
+
+    json_file: str | Unset = UNSET
+    if not isinstance(file, Unset):
+        json_file = file
+
+    params["file"] = json_file
+
+    params["bridge"] = bridge
+
+    params["inks"] = inks
 
     json_variant: str | Unset = UNSET
     if not isinstance(variant, Unset):
@@ -201,6 +217,9 @@ def sync_detailed(
     plate_mm: str | Unset = UNSET,
     margin: str | Unset = UNSET,
     heights: str | Unset = UNSET,
+    file: DownloadConversionFile | Unset = UNSET,
+    bridge: str | Unset = UNSET,
+    inks: str | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> Response[DownloadConversionResponse200 | Error]:
     """Download a file of the result
@@ -218,11 +237,13 @@ def sync_detailed(
     DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an
     Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
     and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
-    color, for a printer with several filaments), or its LINES: each edge drawn once, in a machine's
-    order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other
-    drawing's outlines. A DXF (its pieces or its lines) and a 3D print take a `width`: the drawing made
-    that wide, its height following its shape (as drawn when left out). Each is made from the stored
-    result on first ask, after the unlock check.
+    color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the
+    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), or its
+    LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a
+    single-line version's lines, any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its
+    lines), a 3D print and a stencil take a `width`: the drawing made that wide, its height following
+    its shape (as drawn when left out). Each is made from the stored result on first ask, after the
+    unlock check.
 
     Args:
         id (UUID):
@@ -237,6 +258,9 @@ def sync_detailed(
         plate_mm (str | Unset):
         margin (str | Unset):
         heights (str | Unset):
+        file (DownloadConversionFile | Unset):
+        bridge (str | Unset):
+        inks (str | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -260,6 +284,9 @@ def sync_detailed(
         plate_mm=plate_mm,
         margin=margin,
         heights=heights,
+        file=file,
+        bridge=bridge,
+        inks=inks,
         variant=variant,
     )
 
@@ -285,6 +312,9 @@ def sync(
     plate_mm: str | Unset = UNSET,
     margin: str | Unset = UNSET,
     heights: str | Unset = UNSET,
+    file: DownloadConversionFile | Unset = UNSET,
+    bridge: str | Unset = UNSET,
+    inks: str | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> DownloadConversionResponse200 | Error | None:
     """Download a file of the result
@@ -302,11 +332,13 @@ def sync(
     DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an
     Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
     and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
-    color, for a printer with several filaments), or its LINES: each edge drawn once, in a machine's
-    order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other
-    drawing's outlines. A DXF (its pieces or its lines) and a 3D print take a `width`: the drawing made
-    that wide, its height following its shape (as drawn when left out). Each is made from the stored
-    result on first ask, after the unlock check.
+    color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the
+    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), or its
+    LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a
+    single-line version's lines, any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its
+    lines), a 3D print and a stencil take a `width`: the drawing made that wide, its height following
+    its shape (as drawn when left out). Each is made from the stored result on first ask, after the
+    unlock check.
 
     Args:
         id (UUID):
@@ -321,6 +353,9 @@ def sync(
         plate_mm (str | Unset):
         margin (str | Unset):
         heights (str | Unset):
+        file (DownloadConversionFile | Unset):
+        bridge (str | Unset):
+        inks (str | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -345,6 +380,9 @@ def sync(
         plate_mm=plate_mm,
         margin=margin,
         heights=heights,
+        file=file,
+        bridge=bridge,
+        inks=inks,
         variant=variant,
     ).parsed
 
@@ -364,6 +402,9 @@ async def asyncio_detailed(
     plate_mm: str | Unset = UNSET,
     margin: str | Unset = UNSET,
     heights: str | Unset = UNSET,
+    file: DownloadConversionFile | Unset = UNSET,
+    bridge: str | Unset = UNSET,
+    inks: str | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> Response[DownloadConversionResponse200 | Error]:
     """Download a file of the result
@@ -381,11 +422,13 @@ async def asyncio_detailed(
     DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an
     Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
     and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
-    color, for a printer with several filaments), or its LINES: each edge drawn once, in a machine's
-    order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other
-    drawing's outlines. A DXF (its pieces or its lines) and a 3D print take a `width`: the drawing made
-    that wide, its height following its shape (as drawn when left out). Each is made from the stored
-    result on first ask, after the unlock check.
+    color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the
+    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), or its
+    LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a
+    single-line version's lines, any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its
+    lines), a 3D print and a stencil take a `width`: the drawing made that wide, its height following
+    its shape (as drawn when left out). Each is made from the stored result on first ask, after the
+    unlock check.
 
     Args:
         id (UUID):
@@ -400,6 +443,9 @@ async def asyncio_detailed(
         plate_mm (str | Unset):
         margin (str | Unset):
         heights (str | Unset):
+        file (DownloadConversionFile | Unset):
+        bridge (str | Unset):
+        inks (str | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -423,6 +469,9 @@ async def asyncio_detailed(
         plate_mm=plate_mm,
         margin=margin,
         heights=heights,
+        file=file,
+        bridge=bridge,
+        inks=inks,
         variant=variant,
     )
 
@@ -446,6 +495,9 @@ async def asyncio(
     plate_mm: str | Unset = UNSET,
     margin: str | Unset = UNSET,
     heights: str | Unset = UNSET,
+    file: DownloadConversionFile | Unset = UNSET,
+    bridge: str | Unset = UNSET,
+    inks: str | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> DownloadConversionResponse200 | Error | None:
     """Download a file of the result
@@ -463,11 +515,13 @@ async def asyncio(
     DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an
     Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
     and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
-    color, for a printer with several filaments), or its LINES: each edge drawn once, in a machine's
-    order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other
-    drawing's outlines. A DXF (its pieces or its lines) and a 3D print take a `width`: the drawing made
-    that wide, its height following its shape (as drawn when left out). Each is made from the stored
-    result on first ask, after the unlock check.
+    color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the
+    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), or its
+    LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a
+    single-line version's lines, any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its
+    lines), a 3D print and a stencil take a `width`: the drawing made that wide, its height following
+    its shape (as drawn when left out). Each is made from the stored result on first ask, after the
+    unlock check.
 
     Args:
         id (UUID):
@@ -482,6 +536,9 @@ async def asyncio(
         plate_mm (str | Unset):
         margin (str | Unset):
         heights (str | Unset):
+        file (DownloadConversionFile | Unset):
+        bridge (str | Unset):
+        inks (str | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -507,6 +564,9 @@ async def asyncio(
             plate_mm=plate_mm,
             margin=margin,
             heights=heights,
+            file=file,
+            bridge=bridge,
+            inks=inks,
             variant=variant,
         )
     ).parsed
