@@ -1,9 +1,10 @@
 from typing import Literal
 
-DownloadConversionFile = Literal["dxf", "svg"]
+DownloadConversionFile = Literal["dxf", "pdf", "svg"]
 
 DOWNLOAD_CONVERSION_FILE_VALUES: set[DownloadConversionFile] = {
     "dxf",
+    "pdf",
     "svg",
 }
 

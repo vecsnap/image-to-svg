@@ -6072,7 +6072,7 @@
           "Results"
         ],
         "summary": "Download a file of the result",
-        "description": "A short-lived URL for one of the result's files: `format` names one of `result.formats` by id (absent, the web default). Served from the storage domain as an attachment, never inline from this origin: SVG is an active document format. Allowed once the conversion's IMAGE is unlocked, on every plan; then every format and re-download is free. A locked image answers 402 `unlock_required` (this GET never spends). `as` takes the format as a print-ready PDF (`pdf`, a design file's of outlines, never its `editableText` twin) or a picture (`png`, a web file's with a preview, `size` px on its long side). Any design file, its `editableText` twin included, takes `layers`: its LAYER TREE, the drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths, components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its lines), a 3D print and a stencil take a `width`: the drawing made that wide, its height following its shape (as drawn when left out). Each is made from the stored result on first ask, after the unlock check.",
+        "description": "A short-lived URL for one of the result's files: `format` names one of `result.formats` by id (absent, the web default). Served from the storage domain as an attachment, never inline from this origin: SVG is an active document format. Allowed once the conversion's IMAGE is unlocked, on every plan; then every format and re-download is free. A locked image answers 402 `unlock_required` (this GET never spends). `as` takes the format as a print-ready PDF (`pdf`, a design file's of outlines, never its `editableText` twin) or a picture (`png`, a web file's with a preview, `size` px on its long side). Any design file, its `editableText` twin included, takes `layers`: its LAYER TREE, the drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths, components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), a sticker's CUT LINE (`cut-line`, the edge of the border the `variant` draws round the whole drawing: the line alone as an SVG or a DXF, or a print-and-cut PDF with the line over the drawing in a `CutContour` spot color, by `file`), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its lines), a 3D print and a stencil take a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored result on first ask, after the unlock check.",
         "x-plane": "data",
         "x-pass": true,
         "parameters": [
@@ -6115,7 +6115,8 @@
                 "layers",
                 "stl",
                 "3mf",
-                "stencil"
+                "stencil",
+                "cut-line"
               ],
               "x-error-code": "format_unavailable"
             }
@@ -6178,7 +6179,7 @@
             "name": "width",
             "in": "query",
             "required": false,
-            "description": "With `as=cut`, `as=dxf`, `as=plot-dxf`, `as=stl`, `as=3mf` or `as=stencil` only: the width the drawing is made at, in the file's units (a DXF's or a cut file's `units`, a print's or a stencil's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch), its height following its shape; as drawn when left out.",
+            "description": "With `as=cut`, `as=dxf`, `as=plot-dxf`, `as=stl`, `as=3mf`, `as=stencil` or `as=cut-line` (its SVG or DXF) only: the width the drawing is made at (a cut line's: the sticker, its border in), in the file's units (a DXF's or a cut file's `units`, a print's, a stencil's or a cut line's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch), its height following its shape; as drawn when left out.",
             "schema": {
               "type": "string",
               "pattern": "^\\d+(?:\\.\\d+)?$",
@@ -6236,12 +6237,13 @@
             "name": "file",
             "in": "query",
             "required": false,
-            "description": "With `as=stencil` only: the sheet as an SVG at its real size, or as a DXF in millimeters (`svg` when left out).",
+            "description": "With `as=stencil` or `as=cut-line` only: an SVG at its real size, a DXF in millimeters or, a cut line's alone, a print-and-cut PDF (`svg` when left out).",
             "schema": {
               "type": "string",
               "enum": [
                 "svg",
-                "dxf"
+                "dxf",
+                "pdf"
               ],
               "x-error-code": "format_unavailable"
             }
@@ -8215,6 +8217,416 @@
                     "removed",
                     "sheet",
                     "ink"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "- `invalid_id`: An id in the path is not a UUID. Use the id exactly as the API returned it.\n- `invalid_request`: A field is missing, has the wrong type, or is not one this endpoint takes. Read the message: it names the field. Fix it and send again.\n- `format_unavailable`: This result has no file in that format. Ask for one of the formats the conversion lists.\n- `file_not_makeable`: The engine cannot make this drawing into that file: it is too detailed to make in time, or some of its pieces cannot be cut apart cleanly, or drawn in that format. Download the drawing in another format. The design file and its PDF always download.\n- `invalid_edits`: A shape edit is not one the engine knows, or is out of its form. Read the message: it names the edit and its field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "invalid_id",
+                                "invalid_request",
+                                "format_unavailable",
+                                "file_not_makeable",
+                                "invalid_edits"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "- `unauthenticated`: Nobody is signed in, or the session or key is not valid. Sign in again, or send a valid key as Authorization: Bearer.\n- `email_refused`: We do not open accounts for that email domain. Use another address.\n- `email_unverified`: The sign-in provider has not verified this email address. Verify the address with the provider, or sign in with the email code.\n- `account_exists`: An account already holds this email address under another spelling. Sign in with that account.\n- `account_stopped`: This account is paused by VecSnap: it and its keys are answered nothing until it is resumed. Write to VecSnap's support to talk about it.\n- `invalid_api_key`: The API key is unknown, revoked, past its end, or mistyped. Copy the key again, or make a new one on the developer page.\n- `invalid_pass`: This app's sign-in is unknown, ended or past its hour. Refresh it, or connect the app to VecSnap again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "unauthenticated",
+                                "email_refused",
+                                "email_unverified",
+                                "account_exists",
+                                "account_stopped",
+                                "invalid_api_key",
+                                "invalid_pass"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "- `email_unverified`: The sign-in provider has not verified this email address. Verify the address with the provider, or sign in with the email code.\n- `account_stopped`: This account is paused by VecSnap: it and its keys are answered nothing until it is resumed. Write to VecSnap's support to talk about it.\n- `plan_required`: Live API keys and live webhooks come with the Pro plan, and this account is not on Pro. Choose Pro, or use test mode: it is free.\n- `pass_not_allowed`: A connected app cannot do this: it converts and takes its own files, nothing else. Do it on vecsnap.com, signed in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "email_unverified",
+                                "account_stopped",
+                                "plan_required",
+                                "pass_not_allowed"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "- `not_found`: There is nothing at that id for this caller. Check the id. Another account's objects read as not found too.\n- `variant_not_found`: There is no such revision of this result. Use a variant id this result listed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "not_found",
+                                "variant_not_found"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "- `account_exists`: An account already holds this email address under another spelling. Sign in with that account.\n- `not_ready`: The conversion is still running. Wait for it to finish (a webhook, the events stream, or a read), then ask again.\n- `conversion_failed`: The conversion ended without a result. Convert the image again. Converting is free.\n- `result_outdated`: This result was made before files were kept per format. Convert the image again.\n- `not_in_test_mode`: Test mode makes the conversion and its SVG files only. Use a live key for it, or test the conversion and its SVG files.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "account_exists",
+                                "not_ready",
+                                "conversion_failed",
+                                "result_outdated",
+                                "not_in_test_mode"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "- `email_refused`: We do not open accounts for that email domain. Use another address.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "email_refused"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "- `rate_limited`: Too many requests in a short time. Wait the Retry-After seconds, then send it again.\n- `derive_busy`: Another picture of yours is being made right now: one at a time per account. Nothing was done. Send it again in a moment (Retry-After).\n- `compute_limit_reached`: Today's editing time for your account (or your guest address) is used: nothing was made. Come back after Retry-After (UTC midnight).\n- `editing_capacity_reached`: Everyone's free editing for today is used: nothing was made. Come back after Retry-After (UTC midnight), or take a plan: a customer's editing is its own.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "rate_limited",
+                                "derive_busy",
+                                "compute_limit_reached",
+                                "editing_capacity_reached"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "- `internal_error`: Something failed on our side. Send it again. If it keeps failing, quote the requestId to support.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "internal_error"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "- `derive_failed`: A preview file could not be made just now. Try again. The coarser picture still shows.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "derive_failed"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "- `auth_unavailable`: We could not check who you are just now. You are not signed out. Send it again in a few seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "auth_unavailable"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/conversions/{id}/cut-line": {
+      "get": {
+        "operationId": "getConversionCutLine",
+        "tags": [
+          "Results"
+        ],
+        "summary": "Preview the sticker's cut line",
+        "description": "The sticker as it is once cut: a short-lived URL for its picture (the drawing and its border, nothing past the cut line; the sticker's white shape alone where `pdf` is false), its real size as drawn, and whether a print-and-cut PDF can carry the line. `variant` is a revision with a border round the whole drawing (a `silhouette` edit, POST /conversions/{id}/variants) and `format` names a design file of outlines. The line is the one that downloads (`as=cut-line`). A revision that draws no border is `file_not_makeable`. Made on the first ask. No credit is spent.",
+        "x-plane": "data",
+        "x-guest-allowed": true,
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "description": "A design file's id (of outlines).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": true,
+            "description": "The revision whose border is cut (POST /conversions/{id}/variants).",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The sticker's picture, its size, and whether a PDF can carry its line.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "Served from the storage domain; valid for `expiresIn` seconds."
+                    },
+                    "expiresIn": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Seconds the URL stays valid. Ask again for a fresh one."
+                    },
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "The sticker's width as drawn, in mm, its border in."
+                    },
+                    "height": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Its height as drawn, in mm."
+                    },
+                    "past": {
+                      "type": "boolean",
+                      "description": "The border runs past the picture, so the result's own pictures stop it there; the PDF's page grows to hold it."
+                    },
+                    "pdf": {
+                      "type": "boolean",
+                      "description": "The print-and-cut PDF can hold the whole line. `false` where the border runs past the picture and a later edit keeps the picture from growing round it; the SVG and the DXF always hold it."
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "expiresIn",
+                    "width",
+                    "height",
+                    "past",
+                    "pdf"
                   ]
                 }
               }

@@ -238,12 +238,15 @@ def sync_detailed(
     Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
     and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
     color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the
-    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), or its
-    LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a
-    single-line version's lines, any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its
-    lines), a 3D print and a stencil take a `width`: the drawing made that wide, its height following
-    its shape (as drawn when left out). Each is made from the stored result on first ask, after the
-    unlock check.
+    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), a sticker's
+    CUT LINE (`cut-line`, the edge of the border the `variant` draws round the whole drawing: the line
+    alone as an SVG or a DXF, or a print-and-cut PDF with the line over the drawing in a `CutContour`
+    spot color, by `file`), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG;
+    `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A cut-
+    ready SVG, a DXF (its pieces or its lines), a 3D print and a stencil take a `width`: the drawing
+    made that wide, its height following its shape (as drawn when left out); a cut line's SVG and DXF
+    too, its width the sticker's, the border in. Each is made from the stored result on first ask, after
+    the unlock check.
 
     Args:
         id (UUID):
@@ -333,12 +336,15 @@ def sync(
     Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
     and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
     color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the
-    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), or its
-    LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a
-    single-line version's lines, any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its
-    lines), a 3D print and a stencil take a `width`: the drawing made that wide, its height following
-    its shape (as drawn when left out). Each is made from the stored result on first ask, after the
-    unlock check.
+    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), a sticker's
+    CUT LINE (`cut-line`, the edge of the border the `variant` draws round the whole drawing: the line
+    alone as an SVG or a DXF, or a print-and-cut PDF with the line over the drawing in a `CutContour`
+    spot color, by `file`), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG;
+    `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A cut-
+    ready SVG, a DXF (its pieces or its lines), a 3D print and a stencil take a `width`: the drawing
+    made that wide, its height following its shape (as drawn when left out); a cut line's SVG and DXF
+    too, its width the sticker's, the border in. Each is made from the stored result on first ask, after
+    the unlock check.
 
     Args:
         id (UUID):
@@ -423,12 +429,15 @@ async def asyncio_detailed(
     Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
     and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
     color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the
-    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), or its
-    LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a
-    single-line version's lines, any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its
-    lines), a 3D print and a stencil take a `width`: the drawing made that wide, its height following
-    its shape (as drawn when left out). Each is made from the stored result on first ask, after the
-    unlock check.
+    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), a sticker's
+    CUT LINE (`cut-line`, the edge of the border the `variant` draws round the whole drawing: the line
+    alone as an SVG or a DXF, or a print-and-cut PDF with the line over the drawing in a `CutContour`
+    spot color, by `file`), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG;
+    `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A cut-
+    ready SVG, a DXF (its pieces or its lines), a 3D print and a stencil take a `width`: the drawing
+    made that wide, its height following its shape (as drawn when left out); a cut line's SVG and DXF
+    too, its width the sticker's, the border in. Each is made from the stored result on first ask, after
+    the unlock check.
 
     Args:
         id (UUID):
@@ -516,12 +525,15 @@ async def asyncio(
     Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator
     and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per
     color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the
-    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), or its
-    LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a
-    single-line version's lines, any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its
-    lines), a 3D print and a stencil take a `width`: the drawing made that wide, its height following
-    its shape (as drawn when left out). Each is made from the stored result on first ask, after the
-    unlock check.
+    drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`), a sticker's
+    CUT LINE (`cut-line`, the edge of the border the `variant` draws round the whole drawing: the line
+    alone as an SVG or a DXF, or a print-and-cut PDF with the line over the drawing in a `CutContour`
+    spot color, by `file`), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG;
+    `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A cut-
+    ready SVG, a DXF (its pieces or its lines), a 3D print and a stencil take a `width`: the drawing
+    made that wide, its height following its shape (as drawn when left out); a cut line's SVG and DXF
+    too, its width the sticker's, the border in. Each is made from the stored result on first ask, after
+    the unlock check.
 
     Args:
         id (UUID):
