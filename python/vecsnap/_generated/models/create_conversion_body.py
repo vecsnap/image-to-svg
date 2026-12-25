@@ -59,8 +59,8 @@ class CreateConversionBody:
             Default: False.
         queue (bool | Unset): OPTIONAL: past the active limit, WAIT in line (status `waiting`) instead of a 409
             `too_many_active_jobs`. It starts by itself when one of the caller's conversions ends, oldest first, and may be
-            stopped while it waits (POST /conversions/{id}/cancel). Every cap applies at creation: a waiting conversion
-            counts against the day, and a held credit is held while it waits. Default: False.
+            stopped (POST /conversions/{id}/cancel). Every cap applies at creation: a waiting conversion counts against the
+            day, and a held credit is held while it waits. Default: False.
     """
 
     input_key: str

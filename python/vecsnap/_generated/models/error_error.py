@@ -18,11 +18,15 @@ class ErrorError:
     Attributes:
         code (str): What happened, as a stable code: branch on it. Every code is listed in the reference's Errors page.
         message (str): One sentence for a person. It may change: never parse it.
+        reason (str | Unset): Why, in one stable word, where a code has several reasons: a stencil's `file_not_makeable`
+            says `too_many_shapes`, `nothing_to_cut`, `see_through`, `too_large`, `not_held`, `not_cut_cleanly`. Absent when
+            there is nothing more to say.
         request_id (str | Unset): This request's id, also in the `X-Request-Id` header: quote it to support.
     """
 
     code: str
     message: str
+    reason: str | Unset = UNSET
     request_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -30,6 +34,8 @@ class ErrorError:
         code = self.code
 
         message = self.message
+
+        reason = self.reason
 
         request_id = self.request_id
 
@@ -41,6 +47,8 @@ class ErrorError:
                 "message": message,
             }
         )
+        if reason is not UNSET:
+            field_dict["reason"] = reason
         if request_id is not UNSET:
             field_dict["requestId"] = request_id
 
@@ -53,11 +61,14 @@ class ErrorError:
 
         message = d.pop("message")
 
+        reason = d.pop("reason", UNSET)
+
         request_id = d.pop("requestId", UNSET)
 
         error_error = cls(
             code=code,
             message=message,
+            reason=reason,
             request_id=request_id,
         )
 

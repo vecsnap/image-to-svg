@@ -1,16 +1,25 @@
 from typing import Literal
 
 PutConversionFeedbackBodyReasonsItem = Literal[
-    "failed", "lost_detail", "rough_edges", "text", "too_many_shapes", "wrong_colors"
+    "background",
+    "failed",
+    "lost_detail",
+    "rough_edges",
+    "text",
+    "thin_lines",
+    "too_many_shapes",
+    "wrong_colors",
 ]
 
 PUT_CONVERSION_FEEDBACK_BODY_REASONS_ITEM_VALUES: set[
     PutConversionFeedbackBodyReasonsItem
 ] = {
+    "background",
     "failed",
     "lost_detail",
     "rough_edges",
     "text",
+    "thin_lines",
     "too_many_shapes",
     "wrong_colors",
 }

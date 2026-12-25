@@ -21,6 +21,7 @@ def _get_kwargs(
     width: str | Unset = UNSET,
     bridge: str | Unset = UNSET,
     inks: str | Unset = UNSET,
+    layers: str | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
 
@@ -33,6 +34,8 @@ def _get_kwargs(
     params["bridge"] = bridge
 
     params["inks"] = inks
+
+    params["layers"] = layers
 
     json_variant: str | Unset = UNSET
     if not isinstance(variant, Unset):
@@ -135,16 +138,17 @@ def sync_detailed(
     width: str | Unset = UNSET,
     bridge: str | Unset = UNSET,
     inks: str | Unset = UNSET,
+    layers: str | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> Response[Error | GetConversionStencilResponse200]:
     """Preview the stencil
 
      The drawing as a STENCIL, shown: one connected sheet with the drawing cut out of it, every inside
     piece held by a bridge. A short-lived URL for the sheet's picture, opaque where the sheet stays and
-    clear where it is cut, with how many pieces would fall out, how many bridges hold them, and the
-    sheet's size. `format` names a design file of outlines; `bridge`, `width` and `inks` are the
-    download's (`as=stencil`), so it shows the very sheet that downloads. A drawing no sheet can be made
-    of is `file_not_makeable`. Made on the first ask. No credit is spent.
+    clear where it is cut, with how many pieces would fall out, how many bridges hold them, the sheet's
+    size, and the colors it could cut. `format` names a design file of outlines; `bridge`, `width`,
+    `inks` and `layers` are the download's (`as=stencil`), so it shows the very sheet that downloads. A
+    drawing no sheet can be made of is `file_not_makeable`. Made on the first ask. No credit is spent.
 
     Args:
         id (UUID):
@@ -152,6 +156,7 @@ def sync_detailed(
         width (str | Unset):
         bridge (str | Unset):
         inks (str | Unset):
+        layers (str | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -168,6 +173,7 @@ def sync_detailed(
         width=width,
         bridge=bridge,
         inks=inks,
+        layers=layers,
         variant=variant,
     )
 
@@ -186,16 +192,17 @@ def sync(
     width: str | Unset = UNSET,
     bridge: str | Unset = UNSET,
     inks: str | Unset = UNSET,
+    layers: str | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> Error | GetConversionStencilResponse200 | None:
     """Preview the stencil
 
      The drawing as a STENCIL, shown: one connected sheet with the drawing cut out of it, every inside
     piece held by a bridge. A short-lived URL for the sheet's picture, opaque where the sheet stays and
-    clear where it is cut, with how many pieces would fall out, how many bridges hold them, and the
-    sheet's size. `format` names a design file of outlines; `bridge`, `width` and `inks` are the
-    download's (`as=stencil`), so it shows the very sheet that downloads. A drawing no sheet can be made
-    of is `file_not_makeable`. Made on the first ask. No credit is spent.
+    clear where it is cut, with how many pieces would fall out, how many bridges hold them, the sheet's
+    size, and the colors it could cut. `format` names a design file of outlines; `bridge`, `width`,
+    `inks` and `layers` are the download's (`as=stencil`), so it shows the very sheet that downloads. A
+    drawing no sheet can be made of is `file_not_makeable`. Made on the first ask. No credit is spent.
 
     Args:
         id (UUID):
@@ -203,6 +210,7 @@ def sync(
         width (str | Unset):
         bridge (str | Unset):
         inks (str | Unset):
+        layers (str | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -220,6 +228,7 @@ def sync(
         width=width,
         bridge=bridge,
         inks=inks,
+        layers=layers,
         variant=variant,
     ).parsed
 
@@ -232,16 +241,17 @@ async def asyncio_detailed(
     width: str | Unset = UNSET,
     bridge: str | Unset = UNSET,
     inks: str | Unset = UNSET,
+    layers: str | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> Response[Error | GetConversionStencilResponse200]:
     """Preview the stencil
 
      The drawing as a STENCIL, shown: one connected sheet with the drawing cut out of it, every inside
     piece held by a bridge. A short-lived URL for the sheet's picture, opaque where the sheet stays and
-    clear where it is cut, with how many pieces would fall out, how many bridges hold them, and the
-    sheet's size. `format` names a design file of outlines; `bridge`, `width` and `inks` are the
-    download's (`as=stencil`), so it shows the very sheet that downloads. A drawing no sheet can be made
-    of is `file_not_makeable`. Made on the first ask. No credit is spent.
+    clear where it is cut, with how many pieces would fall out, how many bridges hold them, the sheet's
+    size, and the colors it could cut. `format` names a design file of outlines; `bridge`, `width`,
+    `inks` and `layers` are the download's (`as=stencil`), so it shows the very sheet that downloads. A
+    drawing no sheet can be made of is `file_not_makeable`. Made on the first ask. No credit is spent.
 
     Args:
         id (UUID):
@@ -249,6 +259,7 @@ async def asyncio_detailed(
         width (str | Unset):
         bridge (str | Unset):
         inks (str | Unset):
+        layers (str | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -265,6 +276,7 @@ async def asyncio_detailed(
         width=width,
         bridge=bridge,
         inks=inks,
+        layers=layers,
         variant=variant,
     )
 
@@ -281,16 +293,17 @@ async def asyncio(
     width: str | Unset = UNSET,
     bridge: str | Unset = UNSET,
     inks: str | Unset = UNSET,
+    layers: str | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> Error | GetConversionStencilResponse200 | None:
     """Preview the stencil
 
      The drawing as a STENCIL, shown: one connected sheet with the drawing cut out of it, every inside
     piece held by a bridge. A short-lived URL for the sheet's picture, opaque where the sheet stays and
-    clear where it is cut, with how many pieces would fall out, how many bridges hold them, and the
-    sheet's size. `format` names a design file of outlines; `bridge`, `width` and `inks` are the
-    download's (`as=stencil`), so it shows the very sheet that downloads. A drawing no sheet can be made
-    of is `file_not_makeable`. Made on the first ask. No credit is spent.
+    clear where it is cut, with how many pieces would fall out, how many bridges hold them, the sheet's
+    size, and the colors it could cut. `format` names a design file of outlines; `bridge`, `width`,
+    `inks` and `layers` are the download's (`as=stencil`), so it shows the very sheet that downloads. A
+    drawing no sheet can be made of is `file_not_makeable`. Made on the first ask. No credit is spent.
 
     Args:
         id (UUID):
@@ -298,6 +311,7 @@ async def asyncio(
         width (str | Unset):
         bridge (str | Unset):
         inks (str | Unset):
+        layers (str | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -316,6 +330,7 @@ async def asyncio(
             width=width,
             bridge=bridge,
             inks=inks,
+            layers=layers,
             variant=variant,
         )
     ).parsed

@@ -27,12 +27,14 @@ class PutConversionFeedbackBody:
         reasons (list[PutConversionFeedbackBodyReasonsItem] | Unset): Only with a thumb down.
         note (None | str | Unset):
         share_image (bool | Unset):  Default: False.
+        look_wanted (bool | Unset): Only with a thumb down. Default: False.
     """
 
     vote: PutConversionFeedbackBodyVote
     reasons: list[PutConversionFeedbackBodyReasonsItem] | Unset = UNSET
     note: None | str | Unset = UNSET
     share_image: bool | Unset = False
+    look_wanted: bool | Unset = False
 
     def to_dict(self) -> dict[str, Any]:
         vote: str = self.vote
@@ -52,6 +54,8 @@ class PutConversionFeedbackBody:
 
         share_image = self.share_image
 
+        look_wanted = self.look_wanted
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -65,6 +69,8 @@ class PutConversionFeedbackBody:
             field_dict["note"] = note
         if share_image is not UNSET:
             field_dict["shareImage"] = share_image
+        if look_wanted is not UNSET:
+            field_dict["lookWanted"] = look_wanted
 
         return field_dict
 
@@ -95,11 +101,14 @@ class PutConversionFeedbackBody:
 
         share_image = d.pop("shareImage", UNSET)
 
+        look_wanted = d.pop("lookWanted", UNSET)
+
         put_conversion_feedback_body = cls(
             vote=vote,
             reasons=reasons,
             note=note,
             share_image=share_image,
+            look_wanted=look_wanted,
         )
 
         return put_conversion_feedback_body

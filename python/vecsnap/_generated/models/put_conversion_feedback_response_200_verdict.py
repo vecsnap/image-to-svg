@@ -8,6 +8,10 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..models.put_conversion_feedback_response_200_verdict_named_item import (
+    PutConversionFeedbackResponse200VerdictNamedItem,
+    check_put_conversion_feedback_response_200_verdict_named_item,
+)
 from ..models.put_conversion_feedback_response_200_verdict_reasons_item import (
     PutConversionFeedbackResponse200VerdictReasonsItem,
     check_put_conversion_feedback_response_200_verdict_reasons_item,
@@ -25,17 +29,22 @@ class PutConversionFeedbackResponse200Verdict:
     """
     Attributes:
         vote (PutConversionFeedbackResponse200VerdictVote):
-        reasons (list[PutConversionFeedbackResponse200VerdictReasonsItem]):
+        reasons (list[PutConversionFeedbackResponse200VerdictReasonsItem]): The reasons the first version of this API
+            listed; `named` holds every one.
+        named (list[PutConversionFeedbackResponse200VerdictNamedItem]): Every reason the person named.
         note (None | str):
         share_image (bool): The person's consent for the team to look at THIS image to fix it, never a consent to
             anything else.
+        look_wanted (bool): The person asked us to look at this result and answer by email.
         updated_at (datetime.datetime):
     """
 
     vote: PutConversionFeedbackResponse200VerdictVote
     reasons: list[PutConversionFeedbackResponse200VerdictReasonsItem]
+    named: list[PutConversionFeedbackResponse200VerdictNamedItem]
     note: None | str
     share_image: bool
+    look_wanted: bool
     updated_at: datetime.datetime
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -47,10 +56,17 @@ class PutConversionFeedbackResponse200Verdict:
             reasons_item: str = reasons_item_data
             reasons.append(reasons_item)
 
+        named = []
+        for named_item_data in self.named:
+            named_item: str = named_item_data
+            named.append(named_item)
+
         note: None | str
         note = self.note
 
         share_image = self.share_image
+
+        look_wanted = self.look_wanted
 
         updated_at = self.updated_at.isoformat()
 
@@ -60,8 +76,10 @@ class PutConversionFeedbackResponse200Verdict:
             {
                 "vote": vote,
                 "reasons": reasons,
+                "named": named,
                 "note": note,
                 "shareImage": share_image,
+                "lookWanted": look_wanted,
                 "updatedAt": updated_at,
             }
         )
@@ -84,6 +102,15 @@ class PutConversionFeedbackResponse200Verdict:
 
             reasons.append(reasons_item)
 
+        named = []
+        _named = d.pop("named")
+        for named_item_data in _named:
+            named_item = check_put_conversion_feedback_response_200_verdict_named_item(
+                named_item_data
+            )
+
+            named.append(named_item)
+
         def _parse_note(data: object) -> None | str:
             if data is None:
                 return data
@@ -93,13 +120,17 @@ class PutConversionFeedbackResponse200Verdict:
 
         share_image = d.pop("shareImage")
 
+        look_wanted = d.pop("lookWanted")
+
         updated_at = datetime.datetime.fromisoformat(d.pop("updatedAt"))
 
         put_conversion_feedback_response_200_verdict = cls(
             vote=vote,
             reasons=reasons,
+            named=named,
             note=note,
             share_image=share_image,
+            look_wanted=look_wanted,
             updated_at=updated_at,
         )
 

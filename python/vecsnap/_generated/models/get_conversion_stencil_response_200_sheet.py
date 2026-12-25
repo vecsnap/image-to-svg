@@ -12,7 +12,8 @@ T = TypeVar("T", bound="GetConversionStencilResponse200Sheet")
 
 @_attrs_define
 class GetConversionStencilResponse200Sheet:
-    """
+    """One sheet: every sheet of a file is the same size.
+
     Attributes:
         width (float): Millimeters across, its margin in.
         height (float): Millimeters down, its margin in.

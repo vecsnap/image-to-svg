@@ -359,6 +359,10 @@ export type Error = {
          */
         message: string;
         /**
+         * Why, in one stable word, where a code has several reasons: a stencil's `file_not_makeable` says `too_many_shapes`, `nothing_to_cut`, `see_through`, `too_large`, `not_held`, `not_cut_cleanly`. Absent when there is nothing more to say.
+         */
+        reason?: string;
+        /**
          * This request's id, also in the `X-Request-Id` header: quote it to support.
          */
         requestId?: string;
@@ -1630,7 +1634,7 @@ export type CreateConversionData = {
          */
         unlock?: boolean;
         /**
-         * OPTIONAL: past the active limit, WAIT in line (status `waiting`) instead of a 409 `too_many_active_jobs`. It starts by itself when one of the caller's conversions ends, oldest first, and may be stopped while it waits (POST /conversions/{id}/cancel). Every cap applies at creation: a waiting conversion counts against the day, and a held credit is held while it waits.
+         * OPTIONAL: past the active limit, WAIT in line (status `waiting`) instead of a 409 `too_many_active_jobs`. It starts by itself when one of the caller's conversions ends, oldest first, and may be stopped (POST /conversions/{id}/cancel). Every cap applies at creation: a waiting conversion counts against the day, and a held credit is held while it waits.
          */
         queue?: boolean;
     };
@@ -2042,7 +2046,7 @@ export type CancelConversionErrors = {
     };
     /**
      * - `account_exists`: An account already holds this email address under another spelling. Sign in with that account.
-     * - `not_waiting`: Only a conversion waiting in line can be canceled. Let a running conversion finish.
+     * - `not_waiting`: This conversion has already ended. Read it: it may have finished just before.
      */
     409: Error & {
         error?: {
@@ -2377,9 +2381,13 @@ export type DownloadConversionData = {
          */
         bridge?: string;
         /**
-         * A stencil's only: the colors it cuts, `rrggbb` comma-joined, each one the drawing draws; what stands off the paper when left out.
+         * A stencil's only: the colors it cuts, `rrggbb` comma-joined, each one the drawing draws, and a gradient is cut whole when any of its colors is named; what stands off the paper when left out.
          */
         inks?: string;
+        /**
+         * A stencil's only, never with `inks`: a sheet per color, at most this many (2 to 6; the nearest tones share one past it), side by side in one file and painted from the lightest to the darkest. One sheet when left out.
+         */
+        layers?: string;
         /**
          * A revision of the result (POST /conversions/{id}/variants): the file under its edits and colors. A `currentColor` file takes its edits, never its colors (a recolor alone: 400 `format_unavailable`).
          */
@@ -3099,9 +3107,13 @@ export type GetConversionStencilData = {
          */
         bridge?: string;
         /**
-         * A stencil's only: the colors it cuts, `rrggbb` comma-joined, each one the drawing draws; what stands off the paper when left out.
+         * A stencil's only: the colors it cuts, `rrggbb` comma-joined, each one the drawing draws, and a gradient is cut whole when any of its colors is named; what stands off the paper when left out.
          */
         inks?: string;
+        /**
+         * A stencil's only, never with `inks`: a sheet per color, at most this many (2 to 6; the nearest tones share one past it), side by side in one file and painted from the lightest to the darkest. One sheet when left out.
+         */
+        layers?: string;
         /**
          * A revision of the result (POST /conversions/{id}/variants): its stencil, under its edits and colors.
          */
@@ -3230,6 +3242,10 @@ export type GetConversionStencilResponses = {
          */
         expiresIn: number;
         /**
+         * The bridges alone, a picture in the same frame, to lay over the sheet's. `null` when it needs none. It lasts as long as `url`.
+         */
+        bridgesUrl: string | null;
+        /**
          * Inside pieces the cut would free.
          */
         islands: number;
@@ -3241,6 +3257,22 @@ export type GetConversionStencilResponses = {
          * Inside pieces too small to hold: cut away with the drawing.
          */
         removed: number;
+        /**
+         * What the file, and its picture, spans: the one sheet, or every sheet side by side.
+         */
+        file: {
+            /**
+             * Millimeters across.
+             */
+            width: number;
+            /**
+             * Millimeters down.
+             */
+            height: number;
+        };
+        /**
+         * One sheet: every sheet of a file is the same size.
+         */
         sheet: {
             /**
              * Millimeters across, its margin in.
@@ -3272,6 +3304,36 @@ export type GetConversionStencilResponses = {
              */
             height: number;
         };
+        /**
+         * What `inks` can cut or leave in this drawing, the darkest first: a flat color alone, or a gradient's colors together, since it is cut whole.
+         */
+        colors: Array<Array<string>>;
+        /**
+         * The colors this file cuts.
+         */
+        cuts: Array<string>;
+        /**
+         * With `layers`: each sheet in the order they are painted, the lightest first, with its own share of the counts above. Empty for one sheet.
+         */
+        sheets: Array<{
+            /**
+             * The paint it is for, and the color it is drawn in.
+             */
+            color: string;
+            at: {
+                /**
+                 * Millimeters from the file's left edge.
+                 */
+                left: number;
+                /**
+                 * Millimeters from the file's top edge.
+                 */
+                top: number;
+            };
+            islands: number;
+            bridges: number;
+            removed: number;
+        }>;
     };
 };
 
@@ -5831,12 +5893,23 @@ export type GetConversionFeedbackResponses = {
     200: {
         verdict: {
             vote: 'up' | 'down';
+            /**
+             * The reasons the first version of this API listed; `named` holds every one.
+             */
             reasons: Array<'lost_detail' | 'wrong_colors' | 'rough_edges' | 'too_many_shapes' | 'text' | 'failed'>;
+            /**
+             * Every reason the person named.
+             */
+            named: Array<'lost_detail' | 'rough_edges' | 'wrong_colors' | 'text' | 'thin_lines' | 'background' | 'too_many_shapes' | 'failed'>;
             note: string | null;
             /**
              * The person's consent for the team to look at THIS image to fix it, never a consent to anything else.
              */
             shareImage: boolean;
+            /**
+             * The person asked us to look at this result and answer by email.
+             */
+            lookWanted: boolean;
             updatedAt: string;
         } | null;
     };
@@ -5850,9 +5923,13 @@ export type PutConversionFeedbackData = {
         /**
          * Only with a thumb down.
          */
-        reasons?: Array<'lost_detail' | 'wrong_colors' | 'rough_edges' | 'too_many_shapes' | 'text' | 'failed'>;
+        reasons?: Array<'lost_detail' | 'rough_edges' | 'wrong_colors' | 'text' | 'thin_lines' | 'background' | 'too_many_shapes' | 'failed'>;
         note?: string | null;
         shareImage?: boolean;
+        /**
+         * Only with a thumb down.
+         */
+        lookWanted?: boolean;
     };
     path: {
         id: string;
@@ -5955,18 +6032,37 @@ export type PutConversionFeedbackError = PutConversionFeedbackErrors[keyof PutCo
 
 export type PutConversionFeedbackResponses = {
     /**
-     * The verdict, as stored.
+     * The verdict, as stored, and its credit.
      */
     200: {
         verdict: {
             vote: 'up' | 'down';
+            /**
+             * The reasons the first version of this API listed; `named` holds every one.
+             */
             reasons: Array<'lost_detail' | 'wrong_colors' | 'rough_edges' | 'too_many_shapes' | 'text' | 'failed'>;
+            /**
+             * Every reason the person named.
+             */
+            named: Array<'lost_detail' | 'rough_edges' | 'wrong_colors' | 'text' | 'thin_lines' | 'background' | 'too_many_shapes' | 'failed'>;
             note: string | null;
             /**
              * The person's consent for the team to look at THIS image to fix it, never a consent to anything else.
              */
             shareImage: boolean;
+            /**
+             * The person asked us to look at this result and answer by email.
+             */
+            lookWanted: boolean;
             updatedAt: string;
+        };
+        creditBack: 'given' | 'already' | 'limit' | 'none';
+        /**
+         * How many this account has had back this way, and the most it may.
+         */
+        creditsBack: {
+            given: number;
+            most: number;
         };
     };
 };

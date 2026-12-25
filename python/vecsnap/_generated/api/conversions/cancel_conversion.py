@@ -101,12 +101,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Conversion | Error]:
-    """Cancel a waiting conversion
+    """Cancel a conversion
 
-     Only a WAITING conversion (created with `queue: true`, past the active limit) can be stopped: once
-    it has started, a worker holds it. Stopped, it is `canceled`: a held credit comes back, it leaves
-    the library (an image whose only version it was goes with it), and it is not counted against the
-    day.
+     Stop a conversion that has not ended, waiting or running. It is `canceled` at once: a held credit
+    comes back, and it leaves the library (an image whose only version it was goes with it). One stopped
+    before it started is not counted against the day; one stopped while it ran is. If it ended first,
+    409 `not_waiting`, and what it made stays.
 
     Args:
         id (UUID):
@@ -135,12 +135,12 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Conversion | Error | None:
-    """Cancel a waiting conversion
+    """Cancel a conversion
 
-     Only a WAITING conversion (created with `queue: true`, past the active limit) can be stopped: once
-    it has started, a worker holds it. Stopped, it is `canceled`: a held credit comes back, it leaves
-    the library (an image whose only version it was goes with it), and it is not counted against the
-    day.
+     Stop a conversion that has not ended, waiting or running. It is `canceled` at once: a held credit
+    comes back, and it leaves the library (an image whose only version it was goes with it). One stopped
+    before it started is not counted against the day; one stopped while it ran is. If it ended first,
+    409 `not_waiting`, and what it made stays.
 
     Args:
         id (UUID):
@@ -164,12 +164,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Conversion | Error]:
-    """Cancel a waiting conversion
+    """Cancel a conversion
 
-     Only a WAITING conversion (created with `queue: true`, past the active limit) can be stopped: once
-    it has started, a worker holds it. Stopped, it is `canceled`: a held credit comes back, it leaves
-    the library (an image whose only version it was goes with it), and it is not counted against the
-    day.
+     Stop a conversion that has not ended, waiting or running. It is `canceled` at once: a held credit
+    comes back, and it leaves the library (an image whose only version it was goes with it). One stopped
+    before it started is not counted against the day; one stopped while it ran is. If it ended first,
+    409 `not_waiting`, and what it made stays.
 
     Args:
         id (UUID):
@@ -196,12 +196,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Conversion | Error | None:
-    """Cancel a waiting conversion
+    """Cancel a conversion
 
-     Only a WAITING conversion (created with `queue: true`, past the active limit) can be stopped: once
-    it has started, a worker holds it. Stopped, it is `canceled`: a held credit comes back, it leaves
-    the library (an image whose only version it was goes with it), and it is not counted against the
-    day.
+     Stop a conversion that has not ended, waiting or running. It is `canceled` at once: a held credit
+    comes back, and it leaves the library (an image whose only version it was goes with it). One stopped
+    before it started is not counted against the day; one stopped while it ran is. If it ended first,
+    409 `not_waiting`, and what it made stays.
 
     Args:
         id (UUID):

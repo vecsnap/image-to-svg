@@ -118,6 +118,9 @@ from .get_conversion_feedback_response_200 import GetConversionFeedbackResponse2
 from .get_conversion_feedback_response_200_verdict_type_0 import (
     GetConversionFeedbackResponse200VerdictType0,
 )
+from .get_conversion_feedback_response_200_verdict_type_0_named_item import (
+    GetConversionFeedbackResponse200VerdictType0NamedItem,
+)
 from .get_conversion_feedback_response_200_verdict_type_0_reasons_item import (
     GetConversionFeedbackResponse200VerdictType0ReasonsItem,
 )
@@ -178,9 +181,18 @@ from .get_conversion_size_response_200_none_type_0 import (
     GetConversionSizeResponse200NoneType0,
 )
 from .get_conversion_stencil_response_200 import GetConversionStencilResponse200
+from .get_conversion_stencil_response_200_file import (
+    GetConversionStencilResponse200File,
+)
 from .get_conversion_stencil_response_200_ink import GetConversionStencilResponse200Ink
 from .get_conversion_stencil_response_200_sheet import (
     GetConversionStencilResponse200Sheet,
+)
+from .get_conversion_stencil_response_200_sheets_item import (
+    GetConversionStencilResponse200SheetsItem,
+)
+from .get_conversion_stencil_response_200_sheets_item_at import (
+    GetConversionStencilResponse200SheetsItemAt,
 )
 from .get_conversion_tile_batch_body import GetConversionTileBatchBody
 from .get_conversion_tile_batch_body_asks_item import GetConversionTileBatchBodyAsksItem
@@ -251,8 +263,17 @@ from .put_conversion_feedback_body_reasons_item import (
 )
 from .put_conversion_feedback_body_vote import PutConversionFeedbackBodyVote
 from .put_conversion_feedback_response_200 import PutConversionFeedbackResponse200
+from .put_conversion_feedback_response_200_credit_back import (
+    PutConversionFeedbackResponse200CreditBack,
+)
+from .put_conversion_feedback_response_200_credits_back import (
+    PutConversionFeedbackResponse200CreditsBack,
+)
 from .put_conversion_feedback_response_200_verdict import (
     PutConversionFeedbackResponse200Verdict,
+)
+from .put_conversion_feedback_response_200_verdict_named_item import (
+    PutConversionFeedbackResponse200VerdictNamedItem,
 )
 from .put_conversion_feedback_response_200_verdict_reasons_item import (
     PutConversionFeedbackResponse200VerdictReasonsItem,
@@ -380,6 +401,7 @@ __all__ = (
     "GetConversionFactsResponse200Summary",
     "GetConversionFeedbackResponse200",
     "GetConversionFeedbackResponse200VerdictType0",
+    "GetConversionFeedbackResponse200VerdictType0NamedItem",
     "GetConversionFeedbackResponse200VerdictType0ReasonsItem",
     "GetConversionFeedbackResponse200VerdictType0Vote",
     "GetConversionMachinesResponse200",
@@ -404,8 +426,11 @@ __all__ = (
     "GetConversionSizeResponse200KeptType0",
     "GetConversionSizeResponse200NoneType0",
     "GetConversionStencilResponse200",
+    "GetConversionStencilResponse200File",
     "GetConversionStencilResponse200Ink",
     "GetConversionStencilResponse200Sheet",
+    "GetConversionStencilResponse200SheetsItem",
+    "GetConversionStencilResponse200SheetsItemAt",
     "GetConversionTileBatchBody",
     "GetConversionTileBatchBodyAsksItem",
     "GetConversionTileBatchResponse200",
@@ -459,7 +484,10 @@ __all__ = (
     "PutConversionFeedbackBodyReasonsItem",
     "PutConversionFeedbackBodyVote",
     "PutConversionFeedbackResponse200",
+    "PutConversionFeedbackResponse200CreditBack",
+    "PutConversionFeedbackResponse200CreditsBack",
     "PutConversionFeedbackResponse200Verdict",
+    "PutConversionFeedbackResponse200VerdictNamedItem",
     "PutConversionFeedbackResponse200VerdictReasonsItem",
     "PutConversionFeedbackResponse200VerdictVote",
     "RenameImageBody",

@@ -115,8 +115,10 @@ def sync_detailed(
 ) -> Response[Error | PutConversionFeedbackResponse200]:
     """Give a verdict
 
-     One per result, given or changed: thumbs up or down; a down's reasons; a note; and `shareImage`.
-    Moves no money: a failed result's credit comes back after a look, by an operator.
+     One per result, given or changed: thumbs up or down; a down's reasons; a note; and `lookWanted`, to
+    ask us to look at it and answer by email. A thumb down with a reason gives an unlocked image's
+    credit back, once per image and a few times per account: `creditBack` says what became of it
+    (`given`; `already`, for this image; `limit`; `none`, when none was spent).
 
     Args:
         id (UUID):
@@ -150,8 +152,10 @@ def sync(
 ) -> Error | PutConversionFeedbackResponse200 | None:
     """Give a verdict
 
-     One per result, given or changed: thumbs up or down; a down's reasons; a note; and `shareImage`.
-    Moves no money: a failed result's credit comes back after a look, by an operator.
+     One per result, given or changed: thumbs up or down; a down's reasons; a note; and `lookWanted`, to
+    ask us to look at it and answer by email. A thumb down with a reason gives an unlocked image's
+    credit back, once per image and a few times per account: `creditBack` says what became of it
+    (`given`; `already`, for this image; `limit`; `none`, when none was spent).
 
     Args:
         id (UUID):
@@ -180,8 +184,10 @@ async def asyncio_detailed(
 ) -> Response[Error | PutConversionFeedbackResponse200]:
     """Give a verdict
 
-     One per result, given or changed: thumbs up or down; a down's reasons; a note; and `shareImage`.
-    Moves no money: a failed result's credit comes back after a look, by an operator.
+     One per result, given or changed: thumbs up or down; a down's reasons; a note; and `lookWanted`, to
+    ask us to look at it and answer by email. A thumb down with a reason gives an unlocked image's
+    credit back, once per image and a few times per account: `creditBack` says what became of it
+    (`given`; `already`, for this image; `limit`; `none`, when none was spent).
 
     Args:
         id (UUID):
@@ -213,8 +219,10 @@ async def asyncio(
 ) -> Error | PutConversionFeedbackResponse200 | None:
     """Give a verdict
 
-     One per result, given or changed: thumbs up or down; a down's reasons; a note; and `shareImage`.
-    Moves no money: a failed result's credit comes back after a look, by an operator.
+     One per result, given or changed: thumbs up or down; a down's reasons; a note; and `lookWanted`, to
+    ask us to look at it and answer by email. A thumb down with a reason gives an unlocked image's
+    credit back, once per image and a few times per account: `creditBack` says what became of it
+    (`given`; `already`, for this image; `limit`; `none`, when none was spent).
 
     Args:
         id (UUID):
