@@ -23407,12 +23407,17 @@
                     "unlockCost": {
                       "type": "integer",
                       "minimum": 1
+                    },
+                    "bought": {
+                      "type": "boolean",
+                      "description": "Whether this account ever paid, for a pack or a plan, a plan that has ended included. Until then every credit it holds is a free one."
                     }
                   },
                   "required": [
                     "balance",
                     "tier",
-                    "unlockCost"
+                    "unlockCost",
+                    "bought"
                   ]
                 }
               }

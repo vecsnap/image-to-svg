@@ -8558,6 +8558,10 @@ export type GetCreditsResponses = {
         balance: number;
         tier: 'free' | 'paid';
         unlockCost: number;
+        /**
+         * Whether this account ever paid, for a pack or a plan, a plan that has ended included. Until then every credit it holds is a free one.
+         */
+        bought: boolean;
     };
 };
 

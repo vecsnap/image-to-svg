@@ -22,11 +22,14 @@ class GetCreditsResponse200:
         balance (int):
         tier (GetCreditsResponse200Tier):
         unlock_cost (int):
+        bought (bool): Whether this account ever paid, for a pack or a plan, a plan that has ended included. Until then
+            every credit it holds is a free one.
     """
 
     balance: int
     tier: GetCreditsResponse200Tier
     unlock_cost: int
+    bought: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,6 +39,8 @@ class GetCreditsResponse200:
 
         unlock_cost = self.unlock_cost
 
+        bought = self.bought
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -43,6 +48,7 @@ class GetCreditsResponse200:
                 "balance": balance,
                 "tier": tier,
                 "unlockCost": unlock_cost,
+                "bought": bought,
             }
         )
 
@@ -57,10 +63,13 @@ class GetCreditsResponse200:
 
         unlock_cost = d.pop("unlockCost")
 
+        bought = d.pop("bought")
+
         get_credits_response_200 = cls(
             balance=balance,
             tier=tier,
             unlock_cost=unlock_cost,
+            bought=bought,
         )
 
         get_credits_response_200.additional_properties = d
