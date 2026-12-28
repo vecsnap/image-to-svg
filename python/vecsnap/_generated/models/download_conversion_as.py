@@ -3,6 +3,7 @@ from typing import Literal
 DownloadConversionAs = Literal[
     "3mf",
     "ai",
+    "cad",
     "cut",
     "cut-line",
     "dxf",
@@ -20,6 +21,7 @@ DownloadConversionAs = Literal[
 DOWNLOAD_CONVERSION_AS_VALUES: set[DownloadConversionAs] = {
     "3mf",
     "ai",
+    "cad",
     "cut",
     "cut-line",
     "dxf",

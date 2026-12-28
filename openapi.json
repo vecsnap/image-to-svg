@@ -6076,7 +6076,7 @@
           "Results"
         ],
         "summary": "Download a file of the result",
-        "description": "A short-lived URL for one of the result's files: `format` names one of `result.formats` by id (absent, the web default). Served from the storage domain as an attachment, never inline from this origin: SVG is an active document format. Allowed once the conversion's IMAGE is unlocked, on every plan; then every format and re-download is free. A locked image answers 402 `unlock_required` (this GET never spends). `as` takes the format as a print-ready PDF (`pdf`, a design file's of outlines, never its `editableText` twin) or a picture (`png`, a web file's with a preview, `size` px on its long side). Any design file, its `editableText` twin included, takes `layers`: its LAYER TREE, the drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths, components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`, or a sheet per color with `layers`), a sticker's CUT LINE (`cut-line`, the edge of the border the `variant` draws round the whole drawing: the line alone as an SVG or a DXF, or a print-and-cut PDF with the line over the drawing in a `CutContour` spot color, by `file`), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its lines), a 3D print and a stencil take a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored result on first ask, after the unlock check.",
+        "description": "A short-lived URL for one of the result's files: `format` names one of `result.formats` by id (absent, the web default). Served from the storage domain as an attachment, never inline from this origin: SVG is an active document format. Allowed once the conversion's IMAGE is unlocked, on every plan; then every format and re-download is free. A locked image answers 402 `unlock_required` (this GET never spends). `as` takes the format as a print-ready PDF (`pdf`, a design file's of outlines, never its `editableText` twin) or a picture (`png`, a web file's with a preview, `size` px on its long side). Any design file, its `editableText` twin included, takes `layers`: its LAYER TREE, the drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths, components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`, or a sheet per color with `layers`), a sticker's CUT LINE (`cut-line`, the edge of the border the `variant` draws round the whole drawing: the line alone as an SVG or a DXF, or a print-and-cut PDF with the line over the drawing in a `CutContour` spot color, by `file`), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A CAD DRAWING (`cad`) is those lines, each once, as a DXF for a CAD program: its curves are arcs, it names its `units` (mm, cm, m, in or ft), and it is up to 100 m wide. A cut-ready SVG, a DXF (its pieces or its lines), a CAD drawing, a 3D print and a stencil take a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored result on first ask, after the unlock check.",
         "x-plane": "data",
         "x-pass": true,
         "parameters": [
@@ -6116,6 +6116,7 @@
                 "ai",
                 "plot",
                 "plot-dxf",
+                "cad",
                 "layers",
                 "stl",
                 "3mf",
@@ -6144,12 +6145,15 @@
             "name": "units",
             "in": "query",
             "required": false,
-            "description": "With `as=dxf`, `as=plot-dxf` or `as=cut` only: the drawing's units (mm when left out; a DXF R12 cannot name them: the file's name does). A cut-ready SVG asked with `units` or `width` says its real size in them; with neither, its size in pixels.",
+            "description": "With `as=dxf`, `as=plot-dxf`, `as=cut` or `as=cad` only: the drawing's units (mm when left out): mm or in, and for `as=cad` any of these. A machine's DXF does not name them: the file's name does; a CAD drawing names its own. A cut-ready SVG asked with `units` or `width` says its real size in them; with neither, its size in pixels.",
             "schema": {
               "type": "string",
               "enum": [
                 "mm",
-                "in"
+                "in",
+                "cm",
+                "m",
+                "ft"
               ],
               "x-error-code": "format_unavailable"
             }
@@ -6183,7 +6187,7 @@
             "name": "width",
             "in": "query",
             "required": false,
-            "description": "With `as=cut`, `as=dxf`, `as=plot-dxf`, `as=stl`, `as=3mf`, `as=stencil` or `as=cut-line` (its SVG or DXF) only: the width the drawing is made at (a cut line's: the sticker, its border in), in the file's units (a DXF's or a cut file's `units`, a print's, a stencil's or a cut line's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch), its height following its shape; as drawn when left out.",
+            "description": "With `as=cut`, `as=dxf`, `as=plot-dxf`, `as=cad`, `as=stl`, `as=3mf`, `as=stencil` or `as=cut-line` (its SVG or DXF) only: the width the drawing is made at (a cut line's: the sticker, its border in), in the file's units (a DXF's or a cut file's `units`, a print's, a stencil's or a cut line's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch; a CAD drawing's at most 100000 mm, 3937 in, 10000 cm, 100 m, 328 ft, to at most two places in cm, three in ft, four in m), its height following its shape; as drawn when left out.",
             "schema": {
               "type": "string",
               "pattern": "^\\d+(?:\\.\\d+)?$",

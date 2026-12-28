@@ -1,9 +1,12 @@
 from typing import Literal
 
-DownloadConversionUnits = Literal["in", "mm"]
+DownloadConversionUnits = Literal["cm", "ft", "in", "m", "mm"]
 
 DOWNLOAD_CONVERSION_UNITS_VALUES: set[DownloadConversionUnits] = {
+    "cm",
+    "ft",
     "in",
+    "m",
     "mm",
 }
 

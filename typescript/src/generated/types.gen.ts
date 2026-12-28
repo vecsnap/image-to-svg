@@ -2335,15 +2335,15 @@ export type DownloadConversionData = {
          * A format's id from `result.formats`; the web default when left out.
          */
         format?: string;
-        as?: 'svg' | 'pdf' | 'png' | 'cut' | 'dxf' | 'eps' | 'ai' | 'plot' | 'plot-dxf' | 'layers' | 'stl' | '3mf' | 'stencil' | 'cut-line';
+        as?: 'svg' | 'pdf' | 'png' | 'cut' | 'dxf' | 'eps' | 'ai' | 'plot' | 'plot-dxf' | 'cad' | 'layers' | 'stl' | '3mf' | 'stencil' | 'cut-line';
         /**
          * With `as=png` only: the picture's long side in px (2048 when left out).
          */
         size?: '2048' | '4096' | '8192';
         /**
-         * With `as=dxf`, `as=plot-dxf` or `as=cut` only: the drawing's units (mm when left out; a DXF R12 cannot name them: the file's name does). A cut-ready SVG asked with `units` or `width` says its real size in them; with neither, its size in pixels.
+         * With `as=dxf`, `as=plot-dxf`, `as=cut` or `as=cad` only: the drawing's units (mm when left out): mm or in, and for `as=cad` any of these. A machine's DXF does not name them: the file's name does; a CAD drawing names its own. A cut-ready SVG asked with `units` or `width` says its real size in them; with neither, its size in pixels.
          */
-        units?: 'mm' | 'in';
+        units?: 'mm' | 'in' | 'cm' | 'm' | 'ft';
         /**
          * With `as=plot` or `as=plot-dxf` only: `false` draws a stretch two lines share ONCE, the file for a laser or a blade; `true`, when left out, lets a pen go over it again rather than lift.
          */
@@ -2353,7 +2353,7 @@ export type DownloadConversionData = {
          */
         height?: string;
         /**
-         * With `as=cut`, `as=dxf`, `as=plot-dxf`, `as=stl`, `as=3mf`, `as=stencil` or `as=cut-line` (its SVG or DXF) only: the width the drawing is made at (a cut line's: the sticker, its border in), in the file's units (a DXF's or a cut file's `units`, a print's, a stencil's or a cut line's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch), its height following its shape; as drawn when left out.
+         * With `as=cut`, `as=dxf`, `as=plot-dxf`, `as=cad`, `as=stl`, `as=3mf`, `as=stencil` or `as=cut-line` (its SVG or DXF) only: the width the drawing is made at (a cut line's: the sticker, its border in), in the file's units (a DXF's or a cut file's `units`, a print's, a stencil's or a cut line's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch; a CAD drawing's at most 100000 mm, 3937 in, 10000 cm, 100 m, 328 ft, to at most two places in cm, three in ft, four in m), its height following its shape; as drawn when left out.
          */
         width?: string;
         /**

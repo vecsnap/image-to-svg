@@ -247,10 +247,12 @@ def sync_detailed(
     draws round the whole drawing: the line alone as an SVG or a DXF, or a print-and-cut PDF with the
     line over the drawing in a `CutContour` spot color, by `file`), or its LINES: each edge drawn once,
     in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines,
-    any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its lines), a 3D print and a
-    stencil take a `width`: the drawing made that wide, its height following its shape (as drawn when
-    left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from
-    the stored result on first ask, after the unlock check.
+    any other drawing's outlines. A CAD DRAWING (`cad`) is those lines, each once, as a DXF for a CAD
+    program: its curves are arcs, it names its `units` (mm, cm, m, in or ft), and it is up to 100 m
+    wide. A cut-ready SVG, a DXF (its pieces or its lines), a CAD drawing, a 3D print and a stencil take
+    a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a
+    cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored
+    result on first ask, after the unlock check.
 
     Args:
         id (UUID):
@@ -348,10 +350,12 @@ def sync(
     draws round the whole drawing: the line alone as an SVG or a DXF, or a print-and-cut PDF with the
     line over the drawing in a `CutContour` spot color, by `file`), or its LINES: each edge drawn once,
     in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines,
-    any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its lines), a 3D print and a
-    stencil take a `width`: the drawing made that wide, its height following its shape (as drawn when
-    left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from
-    the stored result on first ask, after the unlock check.
+    any other drawing's outlines. A CAD DRAWING (`cad`) is those lines, each once, as a DXF for a CAD
+    program: its curves are arcs, it names its `units` (mm, cm, m, in or ft), and it is up to 100 m
+    wide. A cut-ready SVG, a DXF (its pieces or its lines), a CAD drawing, a 3D print and a stencil take
+    a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a
+    cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored
+    result on first ask, after the unlock check.
 
     Args:
         id (UUID):
@@ -444,10 +448,12 @@ async def asyncio_detailed(
     draws round the whole drawing: the line alone as an SVG or a DXF, or a print-and-cut PDF with the
     line over the drawing in a `CutContour` spot color, by `file`), or its LINES: each edge drawn once,
     in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines,
-    any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its lines), a 3D print and a
-    stencil take a `width`: the drawing made that wide, its height following its shape (as drawn when
-    left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from
-    the stored result on first ask, after the unlock check.
+    any other drawing's outlines. A CAD DRAWING (`cad`) is those lines, each once, as a DXF for a CAD
+    program: its curves are arcs, it names its `units` (mm, cm, m, in or ft), and it is up to 100 m
+    wide. A cut-ready SVG, a DXF (its pieces or its lines), a CAD drawing, a 3D print and a stencil take
+    a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a
+    cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored
+    result on first ask, after the unlock check.
 
     Args:
         id (UUID):
@@ -543,10 +549,12 @@ async def asyncio(
     draws round the whole drawing: the line alone as an SVG or a DXF, or a print-and-cut PDF with the
     line over the drawing in a `CutContour` spot color, by `file`), or its LINES: each edge drawn once,
     in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines,
-    any other drawing's outlines. A cut-ready SVG, a DXF (its pieces or its lines), a 3D print and a
-    stencil take a `width`: the drawing made that wide, its height following its shape (as drawn when
-    left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from
-    the stored result on first ask, after the unlock check.
+    any other drawing's outlines. A CAD DRAWING (`cad`) is those lines, each once, as a DXF for a CAD
+    program: its curves are arcs, it names its `units` (mm, cm, m, in or ft), and it is up to 100 m
+    wide. A cut-ready SVG, a DXF (its pieces or its lines), a CAD drawing, a 3D print and a stencil take
+    a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a
+    cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored
+    result on first ask, after the unlock check.
 
     Args:
         id (UUID):
