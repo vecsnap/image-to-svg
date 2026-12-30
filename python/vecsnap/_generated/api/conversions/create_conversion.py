@@ -126,7 +126,7 @@ def sync_detailed(
     (guests 3 a UTC day, free accounts 10, customers 100). A guest never unlocks: `unlock: true` answers
     it 403 `account_required`; nor does a connected app's pass (403 `pass_not_allowed`: the person
     unlocks). Accepted formats: PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, SVG and PDF (read by their bytes;
-    an animation or a multi-page TIFF at its first frame), at most 4096×4096. HEIC, SVGZ: send a PNG
+    an animation or a multi-page TIFF at its first frame), at most 8192×8192. HEIC, SVGZ: send a PNG
     (the website converts it in the browser). Repeating an `idempotencyKey` answers 200 with the
     conversion it already made, never a second one and never a second charge.
 
@@ -167,7 +167,7 @@ def sync(
     (guests 3 a UTC day, free accounts 10, customers 100). A guest never unlocks: `unlock: true` answers
     it 403 `account_required`; nor does a connected app's pass (403 `pass_not_allowed`: the person
     unlocks). Accepted formats: PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, SVG and PDF (read by their bytes;
-    an animation or a multi-page TIFF at its first frame), at most 4096×4096. HEIC, SVGZ: send a PNG
+    an animation or a multi-page TIFF at its first frame), at most 8192×8192. HEIC, SVGZ: send a PNG
     (the website converts it in the browser). Repeating an `idempotencyKey` answers 200 with the
     conversion it already made, never a second one and never a second charge.
 
@@ -203,7 +203,7 @@ async def asyncio_detailed(
     (guests 3 a UTC day, free accounts 10, customers 100). A guest never unlocks: `unlock: true` answers
     it 403 `account_required`; nor does a connected app's pass (403 `pass_not_allowed`: the person
     unlocks). Accepted formats: PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, SVG and PDF (read by their bytes;
-    an animation or a multi-page TIFF at its first frame), at most 4096×4096. HEIC, SVGZ: send a PNG
+    an animation or a multi-page TIFF at its first frame), at most 8192×8192. HEIC, SVGZ: send a PNG
     (the website converts it in the browser). Repeating an `idempotencyKey` answers 200 with the
     conversion it already made, never a second one and never a second charge.
 
@@ -242,7 +242,7 @@ async def asyncio(
     (guests 3 a UTC day, free accounts 10, customers 100). A guest never unlocks: `unlock: true` answers
     it 403 `account_required`; nor does a connected app's pass (403 `pass_not_allowed`: the person
     unlocks). Accepted formats: PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, SVG and PDF (read by their bytes;
-    an animation or a multi-page TIFF at its first frame), at most 4096×4096. HEIC, SVGZ: send a PNG
+    an animation or a multi-page TIFF at its first frame), at most 8192×8192. HEIC, SVGZ: send a PNG
     (the website converts it in the browser). Repeating an `idempotencyKey` answers 200 with the
     conversion it already made, never a second one and never a second charge.
 

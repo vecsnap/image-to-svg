@@ -28,6 +28,8 @@ class GetConversionShapesResponse200:
         height (float):
         rows (list[GetConversionShapesResponse200RowsItem]):
         alike (list[GetConversionShapesResponse200AlikeItem]): Colors that look alike, each a merge a revision can take.
+        knockout (bool): Whether the edit `knockout` (the background's color cut out of the whole drawing, so its gaps
+            turn transparent) would cut something here.
         picture (str): The ID picture: every pixel's color − 1 is the shape on top there (`#000001` is shape 0).
         expires_in (int): Seconds the URL stays valid. Ask again for a fresh one.
     """
@@ -37,6 +39,7 @@ class GetConversionShapesResponse200:
     height: float
     rows: list[GetConversionShapesResponse200RowsItem]
     alike: list[GetConversionShapesResponse200AlikeItem]
+    knockout: bool
     picture: str
     expires_in: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -58,6 +61,8 @@ class GetConversionShapesResponse200:
             alike_item = alike_item_data.to_dict()
             alike.append(alike_item)
 
+        knockout = self.knockout
+
         picture = self.picture
 
         expires_in = self.expires_in
@@ -71,6 +76,7 @@ class GetConversionShapesResponse200:
                 "height": height,
                 "rows": rows,
                 "alike": alike,
+                "knockout": knockout,
                 "picture": picture,
                 "expiresIn": expires_in,
             }
@@ -110,6 +116,8 @@ class GetConversionShapesResponse200:
 
             alike.append(alike_item)
 
+        knockout = d.pop("knockout")
+
         picture = d.pop("picture")
 
         expires_in = d.pop("expiresIn")
@@ -120,6 +128,7 @@ class GetConversionShapesResponse200:
             height=height,
             rows=rows,
             alike=alike,
+            knockout=knockout,
             picture=picture,
             expires_in=expires_in,
         )

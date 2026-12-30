@@ -76,6 +76,7 @@ from .download_conversion_response_200 import DownloadConversionResponse200
 from .download_conversion_retrace import DownloadConversionRetrace
 from .download_conversion_size import DownloadConversionSize
 from .download_conversion_units import DownloadConversionUnits
+from .edge_color import EdgeColor
 from .erase_image_response_200 import EraseImageResponse200
 from .erase_images_body import EraseImagesBody
 from .erase_images_response_200 import EraseImagesResponse200
@@ -170,6 +171,7 @@ from .get_conversion_share_response_200 import GetConversionShareResponse200
 from .get_conversion_share_response_200_share_type_0 import (
     GetConversionShareResponse200ShareType0,
 )
+from .get_conversion_size_of import GetConversionSizeOf
 from .get_conversion_size_response_200 import GetConversionSizeResponse200
 from .get_conversion_size_response_200_dropped_type_0 import (
     GetConversionSizeResponse200DroppedType0,
@@ -377,6 +379,7 @@ __all__ = (
     "DownloadConversionRetrace",
     "DownloadConversionSize",
     "DownloadConversionUnits",
+    "EdgeColor",
     "EraseImageResponse200",
     "EraseImagesBody",
     "EraseImagesResponse200",
@@ -421,6 +424,7 @@ __all__ = (
     "GetConversionShapesResponse200RowsItem",
     "GetConversionShareResponse200",
     "GetConversionShareResponse200ShareType0",
+    "GetConversionSizeOf",
     "GetConversionSizeResponse200",
     "GetConversionSizeResponse200DroppedType0",
     "GetConversionSizeResponse200KeptType0",

@@ -862,6 +862,26 @@
         ],
         "description": "A box of the upload, in its own pixels. A crop is a new image, with its own unlock."
       },
+      "EdgeColor": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The color, `#rrggbb`: its key in the file's color table."
+          },
+          "share": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Its share of the drawing's edge, 0 to 1."
+          }
+        },
+        "required": [
+          "key",
+          "share"
+        ],
+        "description": "A color a transparent drawing meets the page with."
+      },
       "Error": {
         "type": "object",
         "properties": {
@@ -992,6 +1012,13 @@
           "default": {
             "type": "boolean",
             "description": "The profile's file, as the engine decided it. Exactly one per profile."
+          },
+          "edge": {
+            "description": "The colors a transparent drawing meets the page with, each with its share of the drawing's edge (0 to 1), the largest first: white here means it needs a dark page to be seen. Empty when nothing of it is clear. Absent where it was not read: a file with no picture, a conversion made before 2026-12-29.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EdgeColor"
+            }
           }
         },
         "required": [
@@ -1941,6 +1968,13 @@
               "upload"
             ],
             "description": "What it shows: the drawing (`result`), or the upload a version is made from (`upload`)."
+          },
+          "edge": {
+            "description": "The colors a transparent drawing meets the page with, each with its share of the drawing's edge (0 to 1), the largest first: white here means it needs a dark page to be seen. Empty when nothing of it is clear. Absent where it was not read: a file with no picture, a conversion made before 2026-12-29.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EdgeColor"
+            }
           }
         },
         "required": [
@@ -3559,7 +3593,7 @@
           "Conversions"
         ],
         "summary": "Create a conversion",
-        "description": "Converting is FREE: 1 credit = 1 image, spent when the image is UNLOCKED (here with `unlock: true`, or later with POST /conversions/{id}/unlock). A free conversion counts against the daily caps (guests 3 a UTC day, free accounts 10, customers 100). A guest never unlocks: `unlock: true` answers it 403 `account_required`; nor does a connected app's pass (403 `pass_not_allowed`: the person unlocks). Accepted formats: PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, SVG and PDF (read by their bytes; an animation or a multi-page TIFF at its first frame), at most 4096×4096. HEIC, SVGZ: send a PNG (the website converts it in the browser). Repeating an `idempotencyKey` answers 200 with the conversion it already made, never a second one and never a second charge.",
+        "description": "Converting is FREE: 1 credit = 1 image, spent when the image is UNLOCKED (here with `unlock: true`, or later with POST /conversions/{id}/unlock). A free conversion counts against the daily caps (guests 3 a UTC day, free accounts 10, customers 100). A guest never unlocks: `unlock: true` answers it 403 `account_required`; nor does a connected app's pass (403 `pass_not_allowed`: the person unlocks). Accepted formats: PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, SVG and PDF (read by their bytes; an animation or a multi-page TIFF at its first frame), at most 8192×8192. HEIC, SVGZ: send a PNG (the website converts it in the browser). Repeating an `idempotencyKey` answers 200 with the conversion it already made, never a second one and never a second charge.",
         "x-plane": "data",
         "x-pass": true,
         "x-guest-allowed": true,
@@ -6076,7 +6110,7 @@
           "Results"
         ],
         "summary": "Download a file of the result",
-        "description": "A short-lived URL for one of the result's files: `format` names one of `result.formats` by id (absent, the web default). Served from the storage domain as an attachment, never inline from this origin: SVG is an active document format. Allowed once the conversion's IMAGE is unlocked, on every plan; then every format and re-download is free. A locked image answers 402 `unlock_required` (this GET never spends). `as` takes the format as a print-ready PDF (`pdf`, a design file's of outlines, never its `editableText` twin) or a picture (`png`, a web file's with a preview, `size` px on its long side). Any design file, its `editableText` twin included, takes `layers`: its LAYER TREE, the drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths, components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`, or a sheet per color with `layers`), a sticker's CUT LINE (`cut-line`, the edge of the border the `variant` draws round the whole drawing: the line alone as an SVG or a DXF, or a print-and-cut PDF with the line over the drawing in a `CutContour` spot color, by `file`), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A CAD DRAWING (`cad`) is those lines, each once, as a DXF for a CAD program: its curves are arcs, it names its `units` (mm, cm, m, in or ft), and it is up to 100 m wide. A cut-ready SVG, a DXF (its pieces or its lines), a CAD drawing, a 3D print and a stencil take a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored result on first ask, after the unlock check.",
+        "description": "A short-lived URL for one of the result's files: `format` names one of `result.formats` by id (absent, the web default). Served from the storage domain as an attachment, never inline from this origin: SVG is an active document format. Allowed once the conversion's IMAGE is unlocked, on every plan; then every format and re-download is free. A locked image answers 402 `unlock_required` (this GET never spends). `as` takes the format as a print-ready PDF (`pdf`, a design file's of outlines, never its `editableText` twin) or a picture (`png`, a web file's with a preview, `size` px on its long side). Any design file, its `editableText` twin included, takes `layers`: its LAYER TREE, the drawing as JSON data for a design tool's own layers (groups, ellipses, rectangles, paths, components, text; the vocabulary is VecSnap's `LayerTree`). A design file of outlines also takes a maker's file: cut-ready (`cut`, each shape minus what is painted over it, for a cutting machine), a DXF (`dxf`, `units` mm or in, for a laser or a CNC), an EPS (`eps`, for a print shop), an Illustrator file (`ai`, a PDF-compatible `.ai` whose layers are the design file's, for Illustrator and other design tools), a 3D print raised `height` mm (`stl`, one body; `3mf`, one object per color, for a printer with several filaments), a STENCIL (`stencil`, one connected sheet with the drawing cut out of it, every inside piece held by a bridge: an SVG or a DXF by `file`, or a sheet per color with `layers`), a sticker's CUT LINE (`cut-line`, the edge of the border the `variant` draws round the whole drawing: the line alone as an SVG or a DXF, or a print-and-cut PDF with the line over the drawing in a `CutContour` spot color, by `file`), or its LINES: each edge drawn once, in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines, any other drawing's outlines. A CAD DRAWING (`cad`) is those lines, each once, as a DXF for a CAD program: its curves are arcs, it names its `units` (mm, cm, m, in or ft), and it is up to 100 m wide. A machine's SVG (cut-ready, or its lines), a DXF (its pieces or its lines), a CAD drawing, a 3D print and a stencil take a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored result on first ask, after the unlock check.",
         "x-plane": "data",
         "x-pass": true,
         "parameters": [
@@ -6145,7 +6179,7 @@
             "name": "units",
             "in": "query",
             "required": false,
-            "description": "With `as=dxf`, `as=plot-dxf`, `as=cut` or `as=cad` only: the drawing's units (mm when left out): mm or in, and for `as=cad` any of these. A machine's DXF does not name them: the file's name does; a CAD drawing names its own. A cut-ready SVG asked with `units` or `width` says its real size in them; with neither, its size in pixels.",
+            "description": "With `as=dxf`, `as=plot-dxf`, `as=cut`, `as=plot` or `as=cad` only: the drawing's units (mm when left out): mm or in, and for `as=cad` any of these. A machine's DXF does not name them: the file's name does; a CAD drawing names its own. An SVG for a machine (`cut`, `plot`) asked with `units` or `width` says its real size in them; with neither, its size in pixels.",
             "schema": {
               "type": "string",
               "enum": [
@@ -6187,7 +6221,7 @@
             "name": "width",
             "in": "query",
             "required": false,
-            "description": "With `as=cut`, `as=dxf`, `as=plot-dxf`, `as=cad`, `as=stl`, `as=3mf`, `as=stencil` or `as=cut-line` (its SVG or DXF) only: the width the drawing is made at (a cut line's: the sticker, its border in), in the file's units (a DXF's or a cut file's `units`, a print's, a stencil's or a cut line's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch; a CAD drawing's at most 100000 mm, 3937 in, 10000 cm, 100 m, 328 ft, to at most two places in cm, three in ft, four in m), its height following its shape; as drawn when left out.",
+            "description": "With `as=cut`, `as=dxf`, `as=plot`, `as=plot-dxf`, `as=cad`, `as=stl`, `as=3mf`, `as=stencil` or `as=cut-line` (its SVG or DXF) only: the width the drawing is made at (a cut line's: the sticker, its border in), in the file's units (a DXF's or a machine's SVG's `units`, a print's, a stencil's or a cut line's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch; a CAD drawing's at most 100000 mm, 3937 in, 10000 cm, 100 m, 328 ft, to at most two places in cm, three in ft, four in m), its height following its shape; as drawn when left out.",
             "schema": {
               "type": "string",
               "pattern": "^\\d+(?:\\.\\d+)?$",
@@ -7565,7 +7599,7 @@
           "Results"
         ],
         "summary": "The drawing's size as drawn",
-        "description": "The size a machine file (a DXF, its lines, an STL or a 3MF) is made at when no `width` is asked: the box of what the drawing paints, its ground left out, in millimeters (at 96 pixels to the inch, or at the size an uploaded SVG or PDF declares). Under each background a format has (null where nothing is drawn under it); with `variant`, a revision's, under its edits. A download's `width` makes the drawing that wide, its height following this shape. Made with the version; a revision's on the first ask. No credit is spent.",
+        "description": "The size a machine file (a cut-ready SVG, a DXF, an STL or a 3MF) is made at when no `width` is asked: the box of what the drawing paints, its ground left out, in millimeters (at 96 pixels to the inch, or at the size an uploaded SVG or PDF declares). Under each background a format has (null where nothing is drawn under it); with `variant`, a revision's, under its edits. A download's `width` makes the drawing that wide, its height following this shape. With `of=lines`, the size of its LINES, no line's thickness counted: what `as=plot`, `as=plot-dxf` and `as=cad` are made at (a drawing with no lines to draw, or whose lines cannot be drawn, is refused, `file_not_makeable`, as they are). Made with the version; a revision's, and the lines of a version that is not single lines, on the first ask. No credit is spent.",
         "x-plane": "data",
         "x-guest-allowed": true,
         "parameters": [
@@ -7577,6 +7611,19 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "required": false,
+            "description": "`look`, when left out: the drawing as it looks. `lines`: its lines alone.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "look",
+                "lines"
+              ]
             }
           },
           {
@@ -7606,13 +7653,13 @@
                           "properties": {
                             "width": {
                               "type": "number",
-                              "exclusiveMinimum": 0,
-                              "description": "Millimeters across."
+                              "minimum": 0,
+                              "description": "Millimeters across. 0 only of `lines` that all run straight up and down, which no `width` can scale."
                             },
                             "height": {
                               "type": "number",
-                              "exclusiveMinimum": 0,
-                              "description": "Millimeters down."
+                              "minimum": 0,
+                              "description": "Millimeters down. 0 only of `lines` that all run straight across."
                             },
                             "left": {
                               "type": "number",
@@ -7655,13 +7702,13 @@
                           "properties": {
                             "width": {
                               "type": "number",
-                              "exclusiveMinimum": 0,
-                              "description": "Millimeters across."
+                              "minimum": 0,
+                              "description": "Millimeters across. 0 only of `lines` that all run straight up and down, which no `width` can scale."
                             },
                             "height": {
                               "type": "number",
-                              "exclusiveMinimum": 0,
-                              "description": "Millimeters down."
+                              "minimum": 0,
+                              "description": "Millimeters down. 0 only of `lines` that all run straight across."
                             },
                             "left": {
                               "type": "number",
@@ -7704,13 +7751,13 @@
                           "properties": {
                             "width": {
                               "type": "number",
-                              "exclusiveMinimum": 0,
-                              "description": "Millimeters across."
+                              "minimum": 0,
+                              "description": "Millimeters across. 0 only of `lines` that all run straight up and down, which no `width` can scale."
                             },
                             "height": {
                               "type": "number",
-                              "exclusiveMinimum": 0,
-                              "description": "Millimeters down."
+                              "minimum": 0,
+                              "description": "Millimeters down. 0 only of `lines` that all run straight across."
                             },
                             "left": {
                               "type": "number",
@@ -7757,7 +7804,7 @@
             }
           },
           "400": {
-            "description": "- `invalid_id`: An id in the path is not a UUID. Use the id exactly as the API returned it.\n- `invalid_request`: A field is missing, has the wrong type, or is not one this endpoint takes. Read the message: it names the field. Fix it and send again.\n- `invalid_edits`: A shape edit is not one the engine knows, or is out of its form. Read the message: it names the edit and its field.",
+            "description": "- `invalid_id`: An id in the path is not a UUID. Use the id exactly as the API returned it.\n- `invalid_request`: A field is missing, has the wrong type, or is not one this endpoint takes. Read the message: it names the field. Fix it and send again.\n- `file_not_makeable`: The engine cannot make this drawing into that file: it is too detailed to make in time, or some of its pieces cannot be cut apart cleanly, or drawn in that format. Download the drawing in another format. The design file and its PDF always download.\n- `invalid_edits`: A shape edit is not one the engine knows, or is out of its form. Read the message: it names the edit and its field.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7775,6 +7822,7 @@
                               "enum": [
                                 "invalid_id",
                                 "invalid_request",
+                                "file_not_makeable",
                                 "invalid_edits"
                               ]
                             }
@@ -11797,6 +11845,10 @@
                       },
                       "description": "Colors that look alike, each a merge a revision can take."
                     },
+                    "knockout": {
+                      "type": "boolean",
+                      "description": "Whether the edit `knockout` (the background's color cut out of the whole drawing, so its gaps turn transparent) would cut something here."
+                    },
                     "picture": {
                       "type": "string",
                       "format": "uri",
@@ -11814,6 +11866,7 @@
                     "height",
                     "rows",
                     "alike",
+                    "knockout",
                     "picture",
                     "expiresIn"
                   ]
@@ -13089,7 +13142,7 @@
           "Results"
         ],
         "summary": "Try edits",
-        "description": "Every tier, like the preview: a short-lived URL to the web file's preview with EDITS after a revision's own (or the result's), NEVER saved: what a press would draw before it is pressed. `edits` is a JSON list of 1 to 8 edits, in a revision's numbering and vocabulary (POST /conversions/{id}/variants); saving the same edits later draws from the same picture. Counted on its own budget, apart from what saving needs. An edit only the engine draws (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop) is tried once the image is unlocked (402 `unlock_required` before).",
+        "description": "Every tier, like the preview: a short-lived URL to the web file's preview with EDITS after a revision's own (or the result's), NEVER saved: what a press would draw before it is pressed. `edits` is a JSON list of 1 to 8 edits, in a revision's numbering and vocabulary (POST /conversions/{id}/variants); saving the same edits later draws from the same picture. Counted on its own budget, apart from what saving needs. An edit only the engine draws (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop, knockout) is tried once the image is unlocked (402 `unlock_required` before).",
         "x-plane": "data",
         "x-guest-allowed": true,
         "parameters": [
@@ -14466,15 +14519,15 @@
                               "properties": {
                                 "op": {
                                   "type": "string",
-                                  "description": "The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. More may come: read an op you do not know as an edit you do not show."
+                                  "description": "The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette, knockout. More may come: read an op you do not know as an edit you do not show."
                                 },
                                 "shape": {
-                                  "description": "The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole drawing (today crop), which carries `box` instead.",
+                                  "description": "The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole drawing (today crop, knockout).",
                                   "type": "integer",
                                   "minimum": 0
                                 },
                                 "box": {
-                                  "description": "An edit of the whole drawing's box, `[x0, y0, x1, y1]` in the file's units as drawn before it (a crop: the canvas becomes this box).",
+                                  "description": "A crop's box, `[x0, y0, x1, y1]` in the file's units as drawn before it: the canvas becomes this box.",
                                   "type": "array",
                                   "prefixItems": [
                                     {
@@ -14835,7 +14888,7 @@
           "Colors"
         ],
         "summary": "Change a result: recolor it, edit its shapes",
-        "description": "A REVISION of the result. `colors` maps the file's own colors to new ones, every use of each (fills, strokes, gradient stops, the ground); two to one value merge them. Keys are the result's paints and its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette) change its shapes, applied in order before the colors: hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. Each addresses a shape by its index in the table with the background kept; the background can only be hidden, and is no edit's other shape (into, by, with). A crop names no shape: `{op: \"crop\", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the file's units as drawn so far, and makes the canvas the box. It is stored canonical, and the same one saved again is the same variant, used now. Free; its files download under the image's unlock (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop), is added once the image is unlocked (402 `unlock_required` before, nothing saved); one a saved revision of the result already holds is kept.",
+        "description": "A REVISION of the result. `colors` maps the file's own colors to new ones, every use of each (fills, strokes, gradient stops, the ground); two to one value merge them. Keys are the result's paints and its ground (`/facts`). `edits` (at most 1000; at most 25 of them slow to replay: simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette, knockout) change its shapes, applied in order before the colors: hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette, knockout. Each addresses a shape by its index in the table with the background kept; the background can only be hidden, and is no edit's other shape (into, by, with). A crop names no shape: `{op: \"crop\", box: [x0, y0, x1, y1]}` cuts the whole drawing to the box, in the file's units as drawn so far, and makes the canvas the box. It is stored canonical, and the same one saved again is the same variant, used now. Free; its files download under the image's unlock (`/download?variant=`). An edit only the engine draws, the file's own geometry (simplify, round, point, corner, add_point, delete_point, fillet, merge, subtract, intersect, exclude, offset, outline, weight, crop, knockout), is added once the image is unlocked (402 `unlock_required` before, nothing saved); one a saved revision of the result already holds is kept.",
         "x-plane": "data",
         "x-guest-allowed": true,
         "parameters": [
@@ -14869,7 +14922,7 @@
                     }
                   },
                   "edits": {
-                    "description": "Shape edits, in order: a list of at most 1000 `{op, shape, …}` (a crop: `{op, box}`), at most 25 of them slow (simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette)."
+                    "description": "Shape edits, in order: a list of at most 1000 `{op, shape, …}` (a crop: `{op, box}`), at most 25 of them slow (simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette, knockout)."
                   }
                 },
                 "additionalProperties": false,
@@ -14899,15 +14952,15 @@
                         "properties": {
                           "op": {
                             "type": "string",
-                            "description": "The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. More may come: read an op you do not know as an edit you do not show."
+                            "description": "The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette, knockout. More may come: read an op you do not know as an edit you do not show."
                           },
                           "shape": {
-                            "description": "The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole drawing (today crop), which carries `box` instead.",
+                            "description": "The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole drawing (today crop, knockout).",
                             "type": "integer",
                             "minimum": 0
                           },
                           "box": {
-                            "description": "An edit of the whole drawing's box, `[x0, y0, x1, y1]` in the file's units as drawn before it (a crop: the canvas becomes this box).",
+                            "description": "A crop's box, `[x0, y0, x1, y1]` in the file's units as drawn before it: the canvas becomes this box.",
                             "type": "array",
                             "prefixItems": [
                               {

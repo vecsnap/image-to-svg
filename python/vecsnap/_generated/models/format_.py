@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,6 +12,11 @@ from ..models.format_background_type_0 import (
     check_format_background_type_0,
 )
 from ..models.format_profile import FormatProfile, check_format_profile
+from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.edge_color import EdgeColor
+
 
 T = TypeVar("T", bound="Format")
 
@@ -32,6 +37,9 @@ class Format:
             SemiBold`), all free. Empty for every other file, and for a conversion made before 2026-12-11.
         bytes_ (int): The file's size in bytes.
         default (bool): The profile's file, as the engine decided it. Exactly one per profile.
+        edge (list[EdgeColor] | Unset): The colors a transparent drawing meets the page with, each with its share of the
+            drawing's edge (0 to 1), the largest first: white here means it needs a dark page to be seen. Empty when nothing
+            of it is clear. Absent where it was not read: a file with no picture, a conversion made before 2026-12-29.
     """
 
     id: str
@@ -42,6 +50,7 @@ class Format:
     fonts: list[str]
     bytes_: int
     default: bool
+    edge: list[EdgeColor] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -65,6 +74,13 @@ class Format:
 
         default = self.default
 
+        edge: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.edge, Unset):
+            edge = []
+            for edge_item_data in self.edge:
+                edge_item = edge_item_data.to_dict()
+                edge.append(edge_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -79,11 +95,15 @@ class Format:
                 "default": default,
             }
         )
+        if edge is not UNSET:
+            field_dict["edge"] = edge
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.edge_color import EdgeColor
+
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -114,6 +134,15 @@ class Format:
 
         default = d.pop("default")
 
+        _edge = d.pop("edge", UNSET)
+        edge: list[EdgeColor] | Unset = UNSET
+        if _edge is not UNSET:
+            edge = []
+            for edge_item_data in _edge:
+                edge_item = EdgeColor.from_dict(edge_item_data)
+
+                edge.append(edge_item)
+
         format_ = cls(
             id=id,
             profile=profile,
@@ -123,6 +152,7 @@ class Format:
             fonts=fonts,
             bytes_=bytes_,
             default=default,
+            edge=edge,
         )
 
         format_.additional_properties = d

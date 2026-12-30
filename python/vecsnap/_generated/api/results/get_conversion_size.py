@@ -8,6 +8,9 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error import Error
+from ...models.get_conversion_size_of import (
+    GetConversionSizeOf,
+)
 from ...models.get_conversion_size_response_200 import GetConversionSizeResponse200
 from ...types import UNSET, Response, Unset
 
@@ -15,10 +18,17 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     id: UUID,
     *,
+    of: GetConversionSizeOf | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
+
+    json_of: str | Unset = UNSET
+    if not isinstance(of, Unset):
+        json_of = of
+
+    params["of"] = json_of
 
     json_variant: str | Unset = UNSET
     if not isinstance(variant, Unset):
@@ -117,19 +127,24 @@ def sync_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    of: GetConversionSizeOf | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> Response[Error | GetConversionSizeResponse200]:
     """The drawing's size as drawn
 
-     The size a machine file (a DXF, its lines, an STL or a 3MF) is made at when no `width` is asked: the
-    box of what the drawing paints, its ground left out, in millimeters (at 96 pixels to the inch, or at
-    the size an uploaded SVG or PDF declares). Under each background a format has (null where nothing is
-    drawn under it); with `variant`, a revision's, under its edits. A download's `width` makes the
-    drawing that wide, its height following this shape. Made with the version; a revision's on the first
-    ask. No credit is spent.
+     The size a machine file (a cut-ready SVG, a DXF, an STL or a 3MF) is made at when no `width` is
+    asked: the box of what the drawing paints, its ground left out, in millimeters (at 96 pixels to the
+    inch, or at the size an uploaded SVG or PDF declares). Under each background a format has (null
+    where nothing is drawn under it); with `variant`, a revision's, under its edits. A download's
+    `width` makes the drawing that wide, its height following this shape. With `of=lines`, the size of
+    its LINES, no line's thickness counted: what `as=plot`, `as=plot-dxf` and `as=cad` are made at (a
+    drawing with no lines to draw, or whose lines cannot be drawn, is refused, `file_not_makeable`, as
+    they are). Made with the version; a revision's, and the lines of a version that is not single lines,
+    on the first ask. No credit is spent.
 
     Args:
         id (UUID):
+        of (GetConversionSizeOf | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -142,6 +157,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        of=of,
         variant=variant,
     )
 
@@ -156,19 +172,24 @@ def sync(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    of: GetConversionSizeOf | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> Error | GetConversionSizeResponse200 | None:
     """The drawing's size as drawn
 
-     The size a machine file (a DXF, its lines, an STL or a 3MF) is made at when no `width` is asked: the
-    box of what the drawing paints, its ground left out, in millimeters (at 96 pixels to the inch, or at
-    the size an uploaded SVG or PDF declares). Under each background a format has (null where nothing is
-    drawn under it); with `variant`, a revision's, under its edits. A download's `width` makes the
-    drawing that wide, its height following this shape. Made with the version; a revision's on the first
-    ask. No credit is spent.
+     The size a machine file (a cut-ready SVG, a DXF, an STL or a 3MF) is made at when no `width` is
+    asked: the box of what the drawing paints, its ground left out, in millimeters (at 96 pixels to the
+    inch, or at the size an uploaded SVG or PDF declares). Under each background a format has (null
+    where nothing is drawn under it); with `variant`, a revision's, under its edits. A download's
+    `width` makes the drawing that wide, its height following this shape. With `of=lines`, the size of
+    its LINES, no line's thickness counted: what `as=plot`, `as=plot-dxf` and `as=cad` are made at (a
+    drawing with no lines to draw, or whose lines cannot be drawn, is refused, `file_not_makeable`, as
+    they are). Made with the version; a revision's, and the lines of a version that is not single lines,
+    on the first ask. No credit is spent.
 
     Args:
         id (UUID):
+        of (GetConversionSizeOf | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -182,6 +203,7 @@ def sync(
     return sync_detailed(
         id=id,
         client=client,
+        of=of,
         variant=variant,
     ).parsed
 
@@ -190,19 +212,24 @@ async def asyncio_detailed(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    of: GetConversionSizeOf | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> Response[Error | GetConversionSizeResponse200]:
     """The drawing's size as drawn
 
-     The size a machine file (a DXF, its lines, an STL or a 3MF) is made at when no `width` is asked: the
-    box of what the drawing paints, its ground left out, in millimeters (at 96 pixels to the inch, or at
-    the size an uploaded SVG or PDF declares). Under each background a format has (null where nothing is
-    drawn under it); with `variant`, a revision's, under its edits. A download's `width` makes the
-    drawing that wide, its height following this shape. Made with the version; a revision's on the first
-    ask. No credit is spent.
+     The size a machine file (a cut-ready SVG, a DXF, an STL or a 3MF) is made at when no `width` is
+    asked: the box of what the drawing paints, its ground left out, in millimeters (at 96 pixels to the
+    inch, or at the size an uploaded SVG or PDF declares). Under each background a format has (null
+    where nothing is drawn under it); with `variant`, a revision's, under its edits. A download's
+    `width` makes the drawing that wide, its height following this shape. With `of=lines`, the size of
+    its LINES, no line's thickness counted: what `as=plot`, `as=plot-dxf` and `as=cad` are made at (a
+    drawing with no lines to draw, or whose lines cannot be drawn, is refused, `file_not_makeable`, as
+    they are). Made with the version; a revision's, and the lines of a version that is not single lines,
+    on the first ask. No credit is spent.
 
     Args:
         id (UUID):
+        of (GetConversionSizeOf | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -215,6 +242,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         id=id,
+        of=of,
         variant=variant,
     )
 
@@ -227,19 +255,24 @@ async def asyncio(
     id: UUID,
     *,
     client: AuthenticatedClient,
+    of: GetConversionSizeOf | Unset = UNSET,
     variant: UUID | Unset = UNSET,
 ) -> Error | GetConversionSizeResponse200 | None:
     """The drawing's size as drawn
 
-     The size a machine file (a DXF, its lines, an STL or a 3MF) is made at when no `width` is asked: the
-    box of what the drawing paints, its ground left out, in millimeters (at 96 pixels to the inch, or at
-    the size an uploaded SVG or PDF declares). Under each background a format has (null where nothing is
-    drawn under it); with `variant`, a revision's, under its edits. A download's `width` makes the
-    drawing that wide, its height following this shape. Made with the version; a revision's on the first
-    ask. No credit is spent.
+     The size a machine file (a cut-ready SVG, a DXF, an STL or a 3MF) is made at when no `width` is
+    asked: the box of what the drawing paints, its ground left out, in millimeters (at 96 pixels to the
+    inch, or at the size an uploaded SVG or PDF declares). Under each background a format has (null
+    where nothing is drawn under it); with `variant`, a revision's, under its edits. A download's
+    `width` makes the drawing that wide, its height following this shape. With `of=lines`, the size of
+    its LINES, no line's thickness counted: what `as=plot`, `as=plot-dxf` and `as=cad` are made at (a
+    drawing with no lines to draw, or whose lines cannot be drawn, is refused, `file_not_makeable`, as
+    they are). Made with the version; a revision's, and the lines of a version that is not single lines,
+    on the first ask. No credit is spent.
 
     Args:
         id (UUID):
+        of (GetConversionSizeOf | Unset):
         variant (UUID | Unset):
 
     Raises:
@@ -254,6 +287,7 @@ async def asyncio(
         await asyncio_detailed(
             id=id,
             client=client,
+            of=of,
             variant=variant,
         )
     ).parsed

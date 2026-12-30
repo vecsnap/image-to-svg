@@ -18,12 +18,12 @@ class CreateConversionVariantResponse200EditsItem:
     Attributes:
         op (str): The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point,
             delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch,
-            align, weight, crop, silhouette. More may come: read an op you do not know as an edit you do not show.
+            align, weight, crop, silhouette, knockout. More may come: read an op you do not know as an edit you do not show.
         shape (int | Unset): The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or
             `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole
-            drawing (today crop), which carries `box` instead.
-        box (list[float] | Unset): An edit of the whole drawing's box, `[x0, y0, x1, y1]` in the file's units as drawn
-            before it (a crop: the canvas becomes this box).
+            drawing (today crop, knockout).
+        box (list[float] | Unset): A crop's box, `[x0, y0, x1, y1]` in the file's units as drawn before it: the canvas
+            becomes this box.
     """
 
     op: str

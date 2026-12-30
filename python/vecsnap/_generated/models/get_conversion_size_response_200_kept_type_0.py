@@ -14,8 +14,9 @@ T = TypeVar("T", bound="GetConversionSizeResponse200KeptType0")
 class GetConversionSizeResponse200KeptType0:
     """
     Attributes:
-        width (float): Millimeters across.
-        height (float): Millimeters down.
+        width (float): Millimeters across. 0 only of `lines` that all run straight up and down, which no `width` can
+            scale.
+        height (float): Millimeters down. 0 only of `lines` that all run straight across.
         left (float): Where it starts across its picture's frame, from the left, in millimeters.
         top (float): Where it starts down its picture's frame, from the top, in millimeters.
         frame_width (float): Its picture's frame across, in millimeters.

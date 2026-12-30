@@ -346,6 +346,20 @@ export type Crop = {
 };
 
 /**
+ * A color a transparent drawing meets the page with.
+ */
+export type EdgeColor = {
+    /**
+     * The color, `#rrggbb`: its key in the file's color table.
+     */
+    key: string;
+    /**
+     * Its share of the drawing's edge, 0 to 1.
+     */
+    share: number;
+};
+
+/**
  * Every refusal and failure. Branch on `error.code`; show or log `error.message`.
  */
 export type Error = {
@@ -429,6 +443,10 @@ export type Format = {
      * The profile's file, as the engine decided it. Exactly one per profile.
      */
     default: boolean;
+    /**
+     * The colors a transparent drawing meets the page with, each with its share of the drawing's edge (0 to 1), the largest first: white here means it needs a dark page to be seen. Empty when nothing of it is clear. Absent where it was not read: a file with no picture, a conversion made before 2026-12-29.
+     */
+    edge?: Array<EdgeColor>;
 };
 
 /**
@@ -838,6 +856,10 @@ export type Picture = {
      * What it shows: the drawing (`result`), or the upload a version is made from (`upload`).
      */
     of: 'result' | 'upload';
+    /**
+     * The colors a transparent drawing meets the page with, each with its share of the drawing's edge (0 to 1), the largest first: white here means it needs a dark page to be seen. Empty when nothing of it is clear. Absent where it was not read: a file with no picture, a conversion made before 2026-12-29.
+     */
+    edge?: Array<EdgeColor>;
 };
 
 /**
@@ -2341,7 +2363,7 @@ export type DownloadConversionData = {
          */
         size?: '2048' | '4096' | '8192';
         /**
-         * With `as=dxf`, `as=plot-dxf`, `as=cut` or `as=cad` only: the drawing's units (mm when left out): mm or in, and for `as=cad` any of these. A machine's DXF does not name them: the file's name does; a CAD drawing names its own. A cut-ready SVG asked with `units` or `width` says its real size in them; with neither, its size in pixels.
+         * With `as=dxf`, `as=plot-dxf`, `as=cut`, `as=plot` or `as=cad` only: the drawing's units (mm when left out): mm or in, and for `as=cad` any of these. A machine's DXF does not name them: the file's name does; a CAD drawing names its own. An SVG for a machine (`cut`, `plot`) asked with `units` or `width` says its real size in them; with neither, its size in pixels.
          */
         units?: 'mm' | 'in' | 'cm' | 'm' | 'ft';
         /**
@@ -2353,7 +2375,7 @@ export type DownloadConversionData = {
          */
         height?: string;
         /**
-         * With `as=cut`, `as=dxf`, `as=plot-dxf`, `as=cad`, `as=stl`, `as=3mf`, `as=stencil` or `as=cut-line` (its SVG or DXF) only: the width the drawing is made at (a cut line's: the sticker, its border in), in the file's units (a DXF's or a cut file's `units`, a print's, a stencil's or a cut line's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch; a CAD drawing's at most 100000 mm, 3937 in, 10000 cm, 100 m, 328 ft, to at most two places in cm, three in ft, four in m), its height following its shape; as drawn when left out.
+         * With `as=cut`, `as=dxf`, `as=plot`, `as=plot-dxf`, `as=cad`, `as=stl`, `as=3mf`, `as=stencil` or `as=cut-line` (its SVG or DXF) only: the width the drawing is made at (a cut line's: the sticker, its border in), in the file's units (a DXF's or a machine's SVG's `units`, a print's, a stencil's or a cut line's mm; above 0, at most 2000 mm or 80 in, in tenths of a mm or hundredths of an inch; a CAD drawing's at most 100000 mm, 3937 in, 10000 cm, 100 m, 328 ft, to at most two places in cm, three in ft, four in m), its height following its shape; as drawn when left out.
          */
         width?: string;
         /**
@@ -2880,6 +2902,10 @@ export type GetConversionSizeData = {
     };
     query?: {
         /**
+         * `look`, when left out: the drawing as it looks. `lines`: its lines alone.
+         */
+        of?: 'look' | 'lines';
+        /**
          * A revision of the result (POST /conversions/{id}/variants): its size, under its edits.
          */
         variant?: string;
@@ -2891,11 +2917,12 @@ export type GetConversionSizeErrors = {
     /**
      * - `invalid_id`: An id in the path is not a UUID. Use the id exactly as the API returned it.
      * - `invalid_request`: A field is missing, has the wrong type, or is not one this endpoint takes. Read the message: it names the field. Fix it and send again.
+     * - `file_not_makeable`: The engine cannot make this drawing into that file: it is too detailed to make in time, or some of its pieces cannot be cut apart cleanly, or drawn in that format. Download the drawing in another format. The design file and its PDF always download.
      * - `invalid_edits`: A shape edit is not one the engine knows, or is out of its form. Read the message: it names the edit and its field.
      */
     400: Error & {
         error?: {
-            code?: 'invalid_id' | 'invalid_request' | 'invalid_edits';
+            code?: 'invalid_id' | 'invalid_request' | 'file_not_makeable' | 'invalid_edits';
         };
     };
     /**
@@ -3001,11 +3028,11 @@ export type GetConversionSizeResponses = {
          */
         kept: {
             /**
-             * Millimeters across.
+             * Millimeters across. 0 only of `lines` that all run straight up and down, which no `width` can scale.
              */
             width: number;
             /**
-             * Millimeters down.
+             * Millimeters down. 0 only of `lines` that all run straight across.
              */
             height: number;
             /**
@@ -3030,11 +3057,11 @@ export type GetConversionSizeResponses = {
          */
         dropped: {
             /**
-             * Millimeters across.
+             * Millimeters across. 0 only of `lines` that all run straight up and down, which no `width` can scale.
              */
             width: number;
             /**
-             * Millimeters down.
+             * Millimeters down. 0 only of `lines` that all run straight across.
              */
             height: number;
             /**
@@ -3059,11 +3086,11 @@ export type GetConversionSizeResponses = {
          */
         none: {
             /**
-             * Millimeters across.
+             * Millimeters across. 0 only of `lines` that all run straight up and down, which no `width` can scale.
              */
             width: number;
             /**
-             * Millimeters down.
+             * Millimeters down. 0 only of `lines` that all run straight across.
              */
             height: number;
             /**
@@ -4526,6 +4553,10 @@ export type GetConversionShapesResponses = {
             };
         }>;
         /**
+         * Whether the edit `knockout` (the background's color cut out of the whole drawing, so its gaps turn transparent) would cut something here.
+         */
+        knockout: boolean;
+        /**
          * The ID picture: every pixel's color − 1 is the shape on top there (`#000001` is shape 0).
          */
         picture: string;
@@ -5463,15 +5494,15 @@ export type ListConversionVariantsResponses = {
              */
             edits: Array<{
                 /**
-                 * The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. More may come: read an op you do not know as an edit you do not show.
+                 * The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette, knockout. More may come: read an op you do not know as an edit you do not show.
                  */
                 op: string;
                 /**
-                 * The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole drawing (today crop), which carries `box` instead.
+                 * The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole drawing (today crop, knockout).
                  */
                 shape?: number;
                 /**
-                 * An edit of the whole drawing's box, `[x0, y0, x1, y1]` in the file's units as drawn before it (a crop: the canvas becomes this box).
+                 * A crop's box, `[x0, y0, x1, y1]` in the file's units as drawn before it: the canvas becomes this box.
                  */
                 box?: [
                     number,
@@ -5515,7 +5546,7 @@ export type CreateConversionVariantData = {
             [key: string]: string;
         };
         /**
-         * Shape edits, in order: a list of at most 1000 `{op, shape, …}` (a crop: `{op, box}`), at most 25 of them slow (simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette).
+         * Shape edits, in order: a list of at most 1000 `{op, shape, …}` (a crop: `{op, box}`), at most 25 of them slow (simplify, fillet, merge, subtract, intersect, exclude, offset, outline, crop, silhouette, knockout).
          */
         edits?: unknown;
     };
@@ -5653,15 +5684,15 @@ export type CreateConversionVariantResponses = {
          */
         edits: Array<{
             /**
-             * The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette. More may come: read an op you do not know as an edit you do not show.
+             * The edit: today one of hide, duplicate, place, simplify, round, point, corner, add_point, delete_point, fillet, merge, arrange, paint, subtract, intersect, exclude, flip, offset, outline, stretch, align, weight, crop, silhouette, knockout. More may come: read an op you do not know as an edit you do not show.
              */
             op: string;
             /**
-             * The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole drawing (today crop), which carries `box` instead.
+             * The shape's `index` in the Shapes table of a web file that KEEPS its background (`web` or `web-background`): one numbering per result, the background 0 when there is one. Absent on an edit of the whole drawing (today crop, knockout).
              */
             shape?: number;
             /**
-             * An edit of the whole drawing's box, `[x0, y0, x1, y1]` in the file's units as drawn before it (a crop: the canvas becomes this box).
+             * A crop's box, `[x0, y0, x1, y1]` in the file's units as drawn before it: the canvas becomes this box.
              */
             box?: [
                 number,

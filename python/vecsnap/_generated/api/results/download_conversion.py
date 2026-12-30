@@ -249,10 +249,10 @@ def sync_detailed(
     in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines,
     any other drawing's outlines. A CAD DRAWING (`cad`) is those lines, each once, as a DXF for a CAD
     program: its curves are arcs, it names its `units` (mm, cm, m, in or ft), and it is up to 100 m
-    wide. A cut-ready SVG, a DXF (its pieces or its lines), a CAD drawing, a 3D print and a stencil take
-    a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a
-    cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored
-    result on first ask, after the unlock check.
+    wide. A machine's SVG (cut-ready, or its lines), a DXF (its pieces or its lines), a CAD drawing, a
+    3D print and a stencil take a `width`: the drawing made that wide, its height following its shape
+    (as drawn when left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each
+    is made from the stored result on first ask, after the unlock check.
 
     Args:
         id (UUID):
@@ -352,10 +352,10 @@ def sync(
     in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines,
     any other drawing's outlines. A CAD DRAWING (`cad`) is those lines, each once, as a DXF for a CAD
     program: its curves are arcs, it names its `units` (mm, cm, m, in or ft), and it is up to 100 m
-    wide. A cut-ready SVG, a DXF (its pieces or its lines), a CAD drawing, a 3D print and a stencil take
-    a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a
-    cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored
-    result on first ask, after the unlock check.
+    wide. A machine's SVG (cut-ready, or its lines), a DXF (its pieces or its lines), a CAD drawing, a
+    3D print and a stencil take a `width`: the drawing made that wide, its height following its shape
+    (as drawn when left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each
+    is made from the stored result on first ask, after the unlock check.
 
     Args:
         id (UUID):
@@ -450,10 +450,10 @@ async def asyncio_detailed(
     in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines,
     any other drawing's outlines. A CAD DRAWING (`cad`) is those lines, each once, as a DXF for a CAD
     program: its curves are arcs, it names its `units` (mm, cm, m, in or ft), and it is up to 100 m
-    wide. A cut-ready SVG, a DXF (its pieces or its lines), a CAD drawing, a 3D print and a stencil take
-    a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a
-    cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored
-    result on first ask, after the unlock check.
+    wide. A machine's SVG (cut-ready, or its lines), a DXF (its pieces or its lines), a CAD drawing, a
+    3D print and a stencil take a `width`: the drawing made that wide, its height following its shape
+    (as drawn when left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each
+    is made from the stored result on first ask, after the unlock check.
 
     Args:
         id (UUID):
@@ -551,10 +551,10 @@ async def asyncio(
     in a machine's order (`plot`, an SVG; `plot-dxf`, a DXF in `units`): a single-line version's lines,
     any other drawing's outlines. A CAD DRAWING (`cad`) is those lines, each once, as a DXF for a CAD
     program: its curves are arcs, it names its `units` (mm, cm, m, in or ft), and it is up to 100 m
-    wide. A cut-ready SVG, a DXF (its pieces or its lines), a CAD drawing, a 3D print and a stencil take
-    a `width`: the drawing made that wide, its height following its shape (as drawn when left out); a
-    cut line's SVG and DXF too, its width the sticker's, the border in. Each is made from the stored
-    result on first ask, after the unlock check.
+    wide. A machine's SVG (cut-ready, or its lines), a DXF (its pieces or its lines), a CAD drawing, a
+    3D print and a stencil take a `width`: the drawing made that wide, its height following its shape
+    (as drawn when left out); a cut line's SVG and DXF too, its width the sticker's, the border in. Each
+    is made from the stored result on first ask, after the unlock check.
 
     Args:
         id (UUID):
